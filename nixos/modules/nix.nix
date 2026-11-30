@@ -16,6 +16,9 @@ in
     ];
 
     nix.settings.trusted-users = [ "@wheel" ];
+    nix.settings.http-connections = 50;
+    nix.settings.max-substitution-jobs = 32;
+    nix.settings.download-buffer-size = 256 * 1024 * 1024;
 
     # Keep Nix builds fast when idle, but deprioritize them so they don't starve interactive sessions.
     nix.daemonCPUSchedPolicy = "batch";

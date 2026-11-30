@@ -15,7 +15,10 @@
   time.timeZone = "Europe/Berlin";
 
   fileSystems = {
-    "/".options = [ "compress=zstd" ];
+    "/".options = [
+      "compress=zstd:1"
+      "noatime"
+    ];
   };
 
   system.stateVersion = "24.11";

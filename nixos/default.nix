@@ -21,6 +21,7 @@ in
     ./modules/local-docker-image.nix
     ./modules/networking.nix
     ./modules/nix.nix
+    ./modules/performance.nix
     ./modules/ssh.nix
     ./modules/sudo.nix
     ./modules/swap.nix
@@ -62,6 +63,7 @@ in
       my.hyprland.enable = lib.mkDefault true;
       my.gdm.enable = lib.mkDefault true;
       my.networking.dns.enable = lib.mkDefault true;
+      my.performance.enable = lib.mkDefault true;
     })
   ];
 }

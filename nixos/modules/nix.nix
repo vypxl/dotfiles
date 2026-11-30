@@ -17,6 +17,16 @@ in
 
     nix.settings.trusted-users = [ "@wheel" ];
 
+    # Keep Nix builds fast when idle, but deprioritize them so they don't starve interactive sessions.
+    nix.daemonCPUSchedPolicy = "batch";
+    nix.daemonIOSchedClass = "idle";
+    systemd.services.nix-daemon.serviceConfig = {
+      Nice = 15;
+      CPUWeight = 20;
+      IOWeight = 20;
+      MemoryHigh = "75%";
+    };
+
     nix.gc = {
       automatic = true;
       dates = "weekly";

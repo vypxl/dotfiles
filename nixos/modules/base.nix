@@ -24,6 +24,16 @@ in
     services.udev.packages = lib.optionals isX86Linux [ pkgs.via ];
     services.gvfs.enable = true; # Support MTP file systems (e.g. Android file transfer mode)
 
+    # Keep /tmp on disk (not RAM), clear it on every boot, and ignore atime during daily cleanup
+    # so browsing/scanning /tmp doesn't keep stale directories alive indefinitely.
+    boot.tmp.cleanOnBoot = true;
+    systemd.tmpfiles.settings."10-tmp"."/tmp".q = {
+      mode = "1777";
+      user = "root";
+      group = "root";
+      age = "bcmBM:7d";
+    };
+
     environment.systemPackages =
       with pkgs;
       [

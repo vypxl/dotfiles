@@ -10,6 +10,7 @@ in
 {
   imports = [
     dankMaterialShell.homeModules.dank-material-shell
+    ./modules/ai.nix
     ./modules/android.nix
     ./modules/bat.nix
     ./modules/desktop.nix
@@ -81,6 +82,7 @@ in
     })
 
     (lib.mkIf cfg.desktop.enable {
+      my.ai.enable = true;
       my.gnome-keyring.enable = true;
       my.kitty.enable = true;
       my.syncthing.enable = true;
@@ -92,7 +94,6 @@ in
       my.packages.lsp = true;
       my.packages.languages = true;
       my.packages.util = true;
-      my.packages.ai = true;
     })
   ];
 }

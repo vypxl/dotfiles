@@ -30,5 +30,14 @@ in
     systemd.user.tmpfiles.rules = [
       "e /tmp/cursor-sandbox-cache - - - bcmBM:1d"
     ];
+
+    # Allow sandboxed Cursor agents to use the shared NOCOW Cargo build dir and kache cache.
+    home.file.".cursor/sandbox.json".source =
+      (pkgs.formats.json { }).generate "cursor-sandbox.json" {
+        additionalReadwritePaths = [
+          "${config.xdg.cacheHome}/cargo-build"
+          "${config.xdg.cacheHome}/kache"
+        ];
+      };
   };
 }

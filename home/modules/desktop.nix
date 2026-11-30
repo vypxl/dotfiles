@@ -119,6 +119,9 @@ let
       enableCalendarEvents = true; # Calendar integration (khal)
       # enableSystemSound = false; # System sound effects
     };
+
+    # Keep DankMaterialShell in session.slice alongside niri so it stays protected from memory pressure.
+    systemd.user.services.dms.Service.Slice = "session.slice";
   };
 
   common-config = lib.mkIf desktop-enabled {

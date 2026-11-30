@@ -74,18 +74,6 @@ let
     qmk
     (npx-shim { package = "@schpet/linear-cli"; name = "linear"; })
   ];
-  ai = [
-    bubblewrap
-    llm-agents.antigravity-cli
-    unstable.aichat
-    unstable.code-cursor
-    llm-agents.cursor-agent
-    llm-agents.chatgpt
-    llm-agents.codex
-    llm-agents.opencode2
-    llm-agents.opencode2-desktop
-    llm-agents.orca
-  ];
   graphical = [
     brave
     bruno
@@ -166,7 +154,6 @@ in
     lsp = mkEnableOption "lsp";
     languages = mkEnableOption "languages";
     util = mkEnableOption "util";
-    ai = mkEnableOption "ai";
   };
 
   config = {
@@ -176,7 +163,6 @@ in
       (if cfg.lsp then lsp else [ ])
       (if cfg.languages then languages else [ ])
       (if cfg.util then util else [ ])
-      (if cfg.ai then ai else [ ])
       (lib.attrsets.attrByPath [ hostname ] [ ] per-host)
     ];
   };

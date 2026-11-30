@@ -9,10 +9,16 @@ in
   my.niri.enable = true;
   my.android.enable = true;
 
-  home.packages = [ kachePackage ];
+  home.packages = [
+    kachePackage
+    pkgs.mold
+  ];
   home.file.".cargo/config.toml".text = ''
     [build]
     rustc-wrapper = "${kachePackage}/bin/kache"
+
+    [target.x86_64-unknown-linux-gnu]
+    rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "link-arg=-B${pkgs.mold}/bin"]
   '';
 
   home.stateVersion = "24.11";

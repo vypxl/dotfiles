@@ -40,6 +40,7 @@ in
       noto-fonts-cjk-serif-static
     ];
 
+    services.fwupd.enable = true;
     services.playerctld.enable = true;
     services.udisks2.enable = true;
     services.upower.enable = true;

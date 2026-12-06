@@ -34,11 +34,6 @@ in
         boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
 
-        # needed for auto-unlock of gnome keyring
-        # in gdm with luks pw
-        # and for plymouth
-        boot.initrd.systemd.enable = true;
-
         boot.loader.systemd-boot.configurationLimit = cfg.boot.limit-entries;
       }
 
@@ -58,7 +53,6 @@ in
           };
           # Enable "Silent Boot"
           consoleLogLevel = lib.mkDefault 0;
-          initrd.verbose = false;
           kernelParams = [
             "quiet"
             "splash"

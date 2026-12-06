@@ -21,7 +21,7 @@ let
         toplevel=nixpkgs # nixpkgs should always be available even in NixOS
         cmd=$1
         attrs=$(${
-          nix-index-database.packages.${pkgs.stdenv.system}.nix-index-with-db
+          nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.nix-index-with-db
         }/bin/nix-locate --minimal --no-group --type x --type s --whole-name --at-root "/bin/$cmd")
         len=$(echo -n "$attrs" | grep -c "^")
 
@@ -72,7 +72,7 @@ in
   programs.nix-index-database.comma.enable = true;
   programs.nix-index.enable = false;
   environment.systemPackages = [
-    nix-index-database.packages.${pkgs.stdenv.system}.nix-index-with-db
+    nix-index-database.packages.${pkgs.stdenv.hostPlatform.system}.nix-index-with-db
   ];
 
   programs.bash.interactiveShellInit = ''

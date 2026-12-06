@@ -1,0 +1,55 @@
+name: Nix
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nix-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    outputs:
+      matrix: ${{ steps.discover.outputs.matrix }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - run: nix flake check --no-build --all-systems --accept-flake-config --no-update-lock-file
+      - name: Discover build targets
+        id: discover
+        run: |
+          matrix=$(nix eval --json --impure --expr 'import ./.github/build-matrix.nix (builtins.getFlake (toString ./.))')
+          echo "matrix=$(jq -c . <<< "$matrix")" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: evaluate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.evaluate.outputs.matrix) }}
+    name: Build ${{ matrix.attribute }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Free runner disk space for the system closure
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32
+      - uses: cachix/cachix-action@v18
+        with:
+          name: vypxl-dots
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Build output
+        env:
+          ATTRIBUTE: ${{ matrix.attribute }}
+        run: nix build --no-link --accept-flake-config --no-update-lock-file ".#$ATTRIBUTE"

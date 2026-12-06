@@ -7,25 +7,23 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
     flake-utils.url = "github:numtide/flake-utils";
-    kache.url = "github:kunobi-ninja/kache/v0.28.1";
+    kache.url = "github:kunobi-ninja/kache/v2.5.0";
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    # FIXME: pinned to v1.12.0 to work around disko#1203 (--vm-test broken with nixpkgs 25.11)
-    # https://github.com/nix-community/disko/issues/1203
-    disko.url = "github:nix-community/disko/ff442f5d1425feb86344c028298548024f21256d";
+    disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     dankMaterialShell = {
@@ -156,10 +154,6 @@
           shellHook = ''
             export SOPS_AGE_KEY_CMD="get-age-key"
             export KUBECONFIG="$PWD/.kubectl.yaml"
-
-            # OCI Object Storage doesn't support AWS chunked encoding
-            export AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED
-            export AWS_RESPONSE_CHECKSUM_VALIDATION=WHEN_REQUIRED
           '';
         };
       }

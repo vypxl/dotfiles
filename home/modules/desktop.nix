@@ -97,7 +97,7 @@ let
     my.dotfile.DankMaterialShell.mut = true;
 
     home.packages = with pkgs; [
-      unstable.dsearch
+      unstable.dux-search
     ];
 
     programs.dank-material-shell = {

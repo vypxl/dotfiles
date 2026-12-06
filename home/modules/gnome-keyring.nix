@@ -15,7 +15,7 @@ in
   config = lib.mkIf cfg.gnome-keyring.enable {
     home.packages = [
       pkgs.seahorse
-      pkgs.gcr
+      pkgs.gcr_4
     ];
     services.gnome-keyring.enable = true;
     programs.fish.shellInit = ''

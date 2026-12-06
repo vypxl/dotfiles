@@ -16,9 +16,9 @@ in
     };
 
     # Latency-aware BPF CPU scheduler (prioritizes interactive tasks over batch builds).
-    services.scx = {
+    services.scx-loader = {
       enable = true;
-      scheduler = "scx_lavd";
+      config.default_sched = "scx_lavd";
     };
 
     # Cap write-burst latency on NVMe drives so heavy builds don't stall interactive reads.

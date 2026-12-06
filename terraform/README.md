@@ -11,17 +11,12 @@ Manages the Oracle Cloud infrastructure for `armada` and `x86-server-0`.
 
 ## OCI S3 quirks
 
-State is stored in an OCI Object Storage bucket via the S3-compatible API. This
-works but requires several workarounds because OCI's S3 implementation is incomplete:
+State is stored in OCI Object Storage through its S3-compatible API.
 
-- **`region = "us-east-1"`** — OCI ignores this (the real region is in the endpoint URL),
-  but the AWS SDK refuses to sign requests with OCI region names.
-- **`skip_s3_checksum = true`** — OCI doesn't support S3 checksums.
-- **`skip_*_validation`** — disables various AWS-specific checks that fail against OCI.
-- **`use_path_style = true`** — OCI uses path-style URLs, not virtual-hosted-style.
-- **`AWS_REQUEST_CHECKSUM_CALCULATION=WHEN_REQUIRED`** / **`AWS_RESPONSE_CHECKSUM_VALIDATION=WHEN_REQUIRED`**
-  (set in the devShell) — without these, the AWS SDK v2 in Terraform ≥1.10 sends
-  chunked transfer encoding, which OCI rejects with `501 Not Implemented`.
+- `use_path_style = true` matches the configured namespace-specific endpoint. OCI uses a separate endpoint for virtual-hosted requests.
+- The backend signs requests with `us-east-1` and selects the Zurich bucket through the endpoint URL.
+- The `skip_*` options bypass AWS-specific region, credential, account and instance metadata checks.
+
 
 ## OCI provider auth
 

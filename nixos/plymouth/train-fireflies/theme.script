@@ -1,0 +1,82 @@
+width = Window.GetWidth();
+height = Window.GetHeight();
+left = Window.GetX();
+top = Window.GetY();
+center = left + width / 2;
+picture = Image("train.png");
+scale = Math.Max(width / picture.GetWidth(), height / picture.GetHeight());
+picture = picture.Scale(Math.Int(picture.GetWidth() * scale + 0.5),
+                        Math.Int(picture.GetHeight() * scale + 0.5));
+scene = Sprite(picture);
+scene.SetPosition(center - picture.GetWidth() / 2, top + (height - picture.GetHeight()) / 2, -10);
+
+glow = Image("firefly.png");
+for (i = 0; i < 18; i++) {
+    flies[i] = Sprite(glow);
+    flies[i].SetZ(1);
+}
+
+pill = Image("pill.png");
+field = Sprite(pill);
+field_y = top + height * 0.91 - pill.GetHeight();
+field.SetPosition(center - pill.GetWidth() / 2, field_y, 2);
+title = Sprite();
+detail = Sprite();
+notice = Sprite();
+
+fun label(sprite, text, y, font) {
+    image = Image.Text(text, 1, 0.96, 0.84, 1, font);
+    if (image.GetWidth() > width * 0.94)
+        image = image.Scale(Math.Int(width * 0.94),
+                            Math.Max(1, Math.Int(image.GetHeight() * width * 0.94 / image.GetWidth())));
+    sprite.SetImage(image);
+    sprite.SetPosition(center - image.GetWidth() / 2, y - image.GetHeight() / 2, 3);
+}
+
+fun normal() {
+    global.loading = 1;
+    label(title, "Waking up…", field_y - 27, "Serif 24");
+    label(detail, "•  •  •", field_y + 17, "Sans 14");
+}
+
+fun password(prompt, bullets) {
+    global.loading = 0;
+    label(title, "Unlock your disk", field_y - 27, "Serif 24");
+    marks = "";
+    for (i = 0; i < Math.Min(bullets, 16); i++) marks += "•";
+    label(detail, marks + " ", field_y + 17, "Sans 14");
+    detail.SetOpacity(1);
+}
+
+fun question(prompt, entry) {
+    global.loading = 0;
+    label(title, prompt, field_y - 27, "Sans 20");
+    label(detail, entry + " ", field_y + 17, "Sans 14");
+    detail.SetOpacity(1);
+}
+
+fun message(text) {
+    label(notice, text, top + height * 0.96, "Sans 12");
+    notice.SetOpacity(1);
+}
+fun hide_message(text) { notice.SetOpacity(0); }
+
+fun refresh() {
+    global.tick++;
+    for (i = 0; i < 18; i++) {
+        phase = tick * 0.035 + i * 1.7;
+        flies[i].SetX(left + ((i * 47 + 7) % 100) * width / 100 + 5 * Math.Sin(phase));
+        flies[i].SetY(top + ((i * 37 + 12) % 77) * height / 100 + 6 * Math.Cos(phase));
+        flies[i].SetOpacity(0.48 + 0.43 * Math.Sin(phase));
+    }
+    if (loading) detail.SetOpacity(0.70 + 0.30 * Math.Sin(tick * 0.07));
+}
+
+tick = 0;
+normal();
+Plymouth.SetRefreshFunction(refresh);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayMessageFunction(message);
+Plymouth.SetHideMessageFunction(hide_message);

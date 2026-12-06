@@ -41,15 +41,8 @@ in
         boot = lib.mkIf cfg.boot.splash {
           plymouth = {
             enable = true;
-            # theme = "circle_hud";
-            theme = "catppuccin-macchiato";
-            themePackages = with pkgs; [
-              # By default we would install all themes
-              # (adi1090x-plymouth-themes.override {
-              #   selected_themes = [ "circle_hud" ];
-              # })
-              catppuccin-plymouth
-            ];
+            theme = "train-fireflies";
+            themePackages = [ (pkgs.callPackage ../plymouth/train-fireflies { }) ];
           };
           # Enable "Silent Boot"
           consoleLogLevel = lib.mkDefault 0;

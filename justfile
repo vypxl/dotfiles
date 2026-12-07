@@ -1,10 +1,10 @@
 host := `hostname`
 
 apply:
-  sudo nixos-rebuild switch --flake '.#{{host}}'
+  nixos-rebuild switch --sudo --flake '.#{{host}}'
 
 boot:
-  sudo nixos-rebuild boot --flake '.#{{host}}'
+  nixos-rebuild boot --sudo --flake '.#{{host}}'
 
 new which name:
   cp _module_template.nix {{which}}/modules/{{name}}.nix

@@ -42,11 +42,13 @@ in
     services.earlyoom = {
       enable = true;
       enableNotifications = true;
-      freeMemThreshold = 5;
-      freeSwapThreshold = 10;
+      freeMemThreshold = 8;
+      freeMemKillThreshold = 5;
+      freeSwapThreshold = 15;
+      freeSwapKillThreshold = 10;
       extraArgs = [
         "--prefer"
-        "(next-server|^node$|rust-lld|rustc|rust-analyzer|vtsls|tsgo|cc1plus|ld\\.lld|clang|cargo)"
+        "(next-server|^node$|rust-lld|rustc|rust-analyzer|vtsls|tsgo|tsserver|cc1plus|ld\\.lld|clang|cargo)"
         "--avoid"
         "(niri|Hyprland|dms|quickshell|cursor|kitty|pipewire|wireplumber|systemd)"
       ];

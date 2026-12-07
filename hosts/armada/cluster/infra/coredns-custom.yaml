@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  oracle.server: |
+    vcn01191130.oraclevcn.com:53 {
+      errors
+      cache 30
+      forward . 169.254.169.254
+    }
+  tailnet.server: |
+    ts.lab.vypxl.io:53 {
+      errors
+      cache 5
+      forward . 100.100.100.100
+    }

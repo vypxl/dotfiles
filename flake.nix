@@ -23,6 +23,7 @@
     flake-utils.url = "github:numtide/flake-utils";
     kache.url = "github:kunobi-ninja/kache/v2.5.0";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    antigravity-nix.url = "github:jacopone/antigravity-nix";
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -49,6 +50,7 @@
       dankMaterialShell,
       kache,
       llm-agents,
+      antigravity-nix,
       ...
     }@attrs:
     let
@@ -76,7 +78,7 @@
           inherit system;
           specialArgs = attrs;
           modules = [
-            { nixpkgs.overlays = [ (overlayFor system) ]; }
+            { nixpkgs.overlays = [ (overlayFor system) antigravity-nix.overlays.default ]; }
             nix-index-database.nixosModules.nix-index
             sops-nix.nixosModules.sops
             disko.nixosModules.disko

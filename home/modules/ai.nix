@@ -24,6 +24,9 @@ in
       llm-agents.opencode2
       llm-agents.opencode2-desktop
       llm-agents.orca
+      (google-antigravity-no-fhs.override {
+        useUserProfile = false;
+      })
     ];
 
     # Prune Cursor's unbounded sandbox build caches (Cargo/npm/uv/yarn) quickly

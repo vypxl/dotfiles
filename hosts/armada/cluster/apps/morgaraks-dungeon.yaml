@@ -10,7 +10,7 @@ metadata:
     keel.sh/policy: force
     keel.sh/trigger: poll
     keel.sh/match-tag: "true"
-    keel.sh/pollSchedule: "@every 6h"
+    keel.sh/pollSchedule: "@every 5m"
 spec:
   replicas: 1
   # Stop the old process before another opens the SQLite database.

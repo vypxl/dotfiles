@@ -21,9 +21,9 @@ in
       config.default_sched = "scx_lavd";
     };
 
-    # Cap write-burst latency on NVMe drives so heavy builds don't stall interactive reads.
+    # Keep NVMe on the default "none" scheduler (kyber throttles dm-crypt/Btrfs write queues too hard).
     services.udev.extraRules = ''
-      ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
+      ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="none"
     '';
 
     # Two-layer OOM defense:

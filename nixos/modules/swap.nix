@@ -24,7 +24,7 @@ in
           "vm.watermark_scale_factor" = 125;
           # Prevent multi-GB writeback storms (especially on Btrfs + LUKS).
           "vm.dirty_background_bytes" = 64 * 1024 * 1024;
-          "vm.dirty_bytes" = 256 * 1024 * 1024;
+          "vm.dirty_bytes" = 512 * 1024 * 1024;
         };
       }
 

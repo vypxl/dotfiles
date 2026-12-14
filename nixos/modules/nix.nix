@@ -35,5 +35,12 @@ in
       dates = "weekly";
       options = "--delete-older-than 14d";
     };
+    systemd.services.nix-gc.serviceConfig = {
+      Nice = 19;
+      CPUSchedulingPolicy = "idle";
+      IOSchedulingClass = "idle";
+      CPUWeight = 10;
+      IOWeight = 10;
+    };
   };
 }

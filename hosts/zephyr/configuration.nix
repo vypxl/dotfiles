@@ -14,8 +14,11 @@
 
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
 
-  # Avoid extra encryption queues on the NVMe SSD.
-  boot.initrd.luks.devices."luks-86a0f0c7-80ae-4439-b070-341dbd247bf3".bypassWorkqueues = true;
+  # Avoid extra encryption queues on the NVMe SSD and allow TRIM/discard through LUKS.
+  boot.initrd.luks.devices."luks-86a0f0c7-80ae-4439-b070-341dbd247bf3" = {
+    bypassWorkqueues = true;
+    allowDiscards = true;
+  };
 
   # Prevent WD PC SN5000S (15b7:5036) NVMe controller timeouts/resets on deep power-state transitions.
   boot.kernelParams = [

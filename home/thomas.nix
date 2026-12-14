@@ -27,11 +27,10 @@ in
     rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "link-arg=-B${pkgs.mold}/bin"]
   '';
 
-  # Store Cargo intermediate build artifacts in a Btrfs NOCOW (+C) directory
-  # and prune orphaned worktree caches after 14 days of inactivity.
+  # Prune orphaned Cargo worktree build caches after 14 days of inactivity
+  # (kept COW so Btrfs compress=zstd:1 compresses build artifacts).
   systemd.user.tmpfiles.rules = [
     "d %C/cargo-build 0755 - - bcmBM:14d"
-    "h %C/cargo-build - - - - +C"
   ];
 
   home.stateVersion = "24.11";

@@ -14,7 +14,7 @@ in
     dns.enable = mkEnableOption "Enable custom DNS";
     dns.servers = mkOption {
       type = types.listOf types.str;
-      default = [ "mullvad-extend-doh" ];
+      default = [ "mullvad-extend-doh" "cloudflare-security" ];
     };
   };
 
@@ -46,6 +46,8 @@ in
     networking.nameservers = mkIf cfg.dns.enable [
       "127.0.0.1"
       "::1"
+      "1.1.1.1"
+      "1.0.0.1"
     ];
     networking.networkmanager.dns = mkIf cfg.dns.enable "none";
 

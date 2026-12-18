@@ -24,13 +24,6 @@
       "type": "registry"
     },
   },
-  "context_servers": {
-    "context7-mcp": {
-      "enabled": false,
-      "command": "context7-mcp",
-      "args": [],
-    },
-  },
   "agent": {
     "inline_assistant_model": {
       "provider": "openai",

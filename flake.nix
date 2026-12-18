@@ -21,7 +21,6 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
     flake-utils.url = "github:numtide/flake-utils";
-    kache.url = "github:kunobi-ninja/kache/v2.5.0";
     llm-agents.url = "github:numtide/llm-agents.nix";
     antigravity-nix.url = "github:jacopone/antigravity-nix";
 
@@ -45,7 +44,6 @@
 
   outputs =
     {
-      self,
       home-manager,
       nixpkgs,
       nixpkgs-unstable,
@@ -54,17 +52,15 @@
       sops-nix,
       disko,
       dankMaterialShell,
-      kache,
       llm-agents,
       antigravity-nix,
       ...
     }@attrs:
     let
-      overlayFor = system: final: prev: {
+      overlayFor = system: _final: _prev: {
         unstable = import nixpkgs-unstable {
           inherit system;
           config.allowUnfree = true;
-          config.android_sdk.accept_license = true;
         };
         llm-agents =
           (import llm-agents.inputs.nixpkgs {
@@ -84,7 +80,12 @@
           inherit system;
           specialArgs = attrs;
           modules = [
-            { nixpkgs.overlays = [ (overlayFor system) antigravity-nix.overlays.default ]; }
+            {
+              nixpkgs.overlays = [
+                (overlayFor system)
+                antigravity-nix.overlays.default
+              ];
+            }
             nix-index-database.nixosModules.nix-index
             sops-nix.nixosModules.sops
             disko.nixosModules.disko
@@ -93,7 +94,7 @@
           ++ nixpkgs.lib.optionals withHome [
             home-manager.nixosModules.default
             {
-              home-manager.extraSpecialArgs = { inherit hostname dankMaterialShell kache; };
+              home-manager.extraSpecialArgs = { inherit hostname dankMaterialShell; };
               home-manager.backupFileExtension = "hmbak";
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;

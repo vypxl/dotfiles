@@ -8,7 +8,7 @@ let
   cfg = config.my.localDockerImages;
 
   imageModule =
-    { name, ... }:
+    { ... }:
     {
       options = with lib; {
         repo = mkOption {
@@ -129,7 +129,6 @@ let
   mkImageService =
     name: image: ensureOnly:
     let
-      serviceName = if ensureOnly then "${mkServiceName name}-ensure" else mkServiceName name;
       stateDir = mkStateDir name;
       imageTar = "${stateDir}/image.tar";
       inlineDockerfile =
@@ -395,7 +394,6 @@ let
       };
     };
 
-  imageServiceNames = map (name: "${mkServiceName name}.service") (lib.attrNames cfg.images);
   imageEnsureServiceNames = map (name: "${mkServiceName name}-ensure.service") (
     lib.attrNames cfg.images
   );

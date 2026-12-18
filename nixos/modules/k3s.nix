@@ -86,22 +86,19 @@ in
     services.k3s = {
       enable = true;
       role = "server";
-      extraFlags = toString [
+      extraFlags = [
         "--write-kubeconfig-mode=644" # let non-root users read kubeconfig
         "--tls-san=${cfg.domain}" # allow remote kubectl via domain name
         "--tls-san=${config.networking.hostName}"
       ]
-      + lib.optionalString cfg.oidc.enable (
-        " "
-        + toString [
-          "--kube-apiserver-arg=oidc-issuer-url=${cfg.oidc.issuerUrl}"
-          "--kube-apiserver-arg=oidc-client-id=${cfg.oidc.clientId}"
-          "--kube-apiserver-arg=oidc-username-claim=${cfg.oidc.usernameClaim}"
-          "--kube-apiserver-arg=oidc-username-prefix=${cfg.oidc.usernamePrefix}"
-          "--kube-apiserver-arg=oidc-groups-claim=${cfg.oidc.groupsClaim}"
-          "--kube-apiserver-arg=oidc-groups-prefix=${cfg.oidc.groupsPrefix}"
-        ]
-      );
+      ++ lib.optionals cfg.oidc.enable [
+        "--kube-apiserver-arg=oidc-issuer-url=${cfg.oidc.issuerUrl}"
+        "--kube-apiserver-arg=oidc-client-id=${cfg.oidc.clientId}"
+        "--kube-apiserver-arg=oidc-username-claim=${cfg.oidc.usernameClaim}"
+        "--kube-apiserver-arg=oidc-username-prefix=${cfg.oidc.usernamePrefix}"
+        "--kube-apiserver-arg=oidc-groups-claim=${cfg.oidc.groupsClaim}"
+        "--kube-apiserver-arg=oidc-groups-prefix=${cfg.oidc.groupsPrefix}"
+      ];
     };
 
     # ── Networking ──────────────────────────────────────────────
@@ -152,6 +149,9 @@ in
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
+        RuntimeDirectory = "flux-bootstrap";
+        RuntimeDirectoryMode = "0700";
+        UMask = "0077";
 
         # Retry — k3s needs a few seconds before the API server accepts requests
         Restart = "on-failure";
@@ -183,11 +183,12 @@ in
 
         # Derive the age key from the SSH host key (same as sops-nix does)
         echo "Creating SOPS age secret..."
-        ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key > /tmp/age.key
+        age_key=$(mktemp "$RUNTIME_DIRECTORY/age.XXXXXXXX")
+        trap 'rm -f -- "$age_key"' EXIT
+        ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key > "$age_key"
         kubectl -n flux-system create secret generic sops-age \
-          --from-file=age.agekey=/tmp/age.key \
+          --from-file=age.agekey="$age_key" \
           --dry-run=client -o yaml | kubectl apply -f -
-        rm /tmp/age.key
 
         echo "Flux bootstrap complete."
       '';

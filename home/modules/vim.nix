@@ -73,9 +73,9 @@ in
 
       let mapleader=" "
 
-      " Disable hlsearch with second escape
+      " Disable hlsearch with Escape
       " and when entering insert mode
-      nnoremap-silent <Esc> :nohl<CR>
+      nnoremap <silent> <Esc> :nohl<CR>
       augroup nohlOnInsert
         au!
         au InsertEnter * setlocal nohlsearch

@@ -2,11 +2,10 @@
   config,
   lib,
   pkgs,
-  kache,
   ...
 }:
 let
-  kachePackage = kache.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  kachePackage = pkgs.unstable.kache;
   pruneNixResults = pkgs.writeShellApplication {
     name = "prune-nix-results";
     runtimeInputs = [ pkgs.coreutils ];
@@ -40,7 +39,6 @@ in
 
   my.bundle.desktop.enable = true;
   my.niri.enable = true;
-  my.android.enable = true;
 
   home.packages = [
     kachePackage

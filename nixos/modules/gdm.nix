@@ -1,7 +1,6 @@
 { config, lib, ... }:
 let
   cfg = config.my;
-  session = if cfg.niri.enable then "niri" else "";
   username = "thomas";
 in
 {
@@ -11,15 +10,9 @@ in
   };
 
   config = lib.mkIf cfg.gdm.enable {
-
-    security.pam.services.login.enableGnomeKeyring = true;
-    services.displayManager = {
-      autoLogin = lib.mkIf cfg.gdm.autologin {
-        enable = true;
-        user = username;
-      };
-
-      defaultSession = lib.mkIf (session != "") session;
+    services.displayManager.autoLogin = lib.mkIf cfg.gdm.autologin {
+      enable = true;
+      user = username;
     };
 
     services.displayManager.gdm = {
@@ -29,7 +22,9 @@ in
     };
 
     # see https://nixos.wiki/wiki/GNOME#automatic-login
-    systemd.services."getty@tty1".enable = false;
-    systemd.services."autovt@tty1".enable = false;
+    systemd.services = lib.mkIf cfg.gdm.autologin {
+      "getty@tty1".enable = false;
+      "autovt@tty1".enable = false;
+    };
   };
 }

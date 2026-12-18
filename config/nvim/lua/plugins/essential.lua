@@ -75,21 +75,4 @@ return {
       min_buffers = 2,
     },
   },
-
-  -- File templates
-  {
-    "cvigilv/esqueleto.nvim",
-    lazy = false, -- Does not work when opening a new file from cli otherwise
-    opts = {
-      directories = { "~/.config/file_templates" },
-      patterns = {
-        "python",
-        "ruby",
-        "LICENSE",
-        "c",
-        "cpp",
-        "svelte",
-      },
-    },
-  },
 }

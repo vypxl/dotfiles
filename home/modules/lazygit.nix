@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.my;
 in
@@ -8,14 +13,16 @@ in
   };
 
   config = lib.mkIf cfg.lazygit.enable {
+    home.packages = [ pkgs.difftastic ];
     programs.lazygit = {
       enable = true;
-      settings = {
-        paging = {
-          colorArg = "always";
-          pager = "delta --dark --paging=never";
-        };
-      };
+      settings.git.diffRenderers = [
+        {
+          type = "extDiff";
+          command = "difft --color=always --background={{colorScheme}} --context={{diffContext}}";
+        }
+        { command = "delta --dark --paging=never"; }
+      ];
     };
   };
 }

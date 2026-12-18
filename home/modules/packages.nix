@@ -7,11 +7,6 @@
 }:
 with pkgs;
 let
-  npx-shim =
-    { package, name }:
-    pkgs.writeShellScriptBin name ''
-      exec npx -y ${package} "$@"
-    '';
   base = [
     just
     inetutils
@@ -28,17 +23,12 @@ let
     fd
     jq
     fq
-    ripgrep
     ripgrep-all
-    fzf
-    bat
     eza
-    delta
     gh
     glab
     entr
     live-server
-    lazygit
     lshw
     dig
     socat
@@ -72,7 +62,6 @@ let
     keymapp
     poppler-utils
     qmk
-    (npx-shim { package = "@schpet/linear-cli"; name = "linear"; })
   ];
   graphical = [
     brave
@@ -91,7 +80,6 @@ let
     vscodium-fhs
     wl-clipboard-rs
     wev
-    wlr-randr
     zathura
   ];
   lsp = [
@@ -110,7 +98,6 @@ let
     nixd
     nil
     nixfmt
-    pyright
     marksman
     rubyPackages.solargraph
     svelte-language-server
@@ -125,9 +112,9 @@ let
   ];
   languages = [
     lua
-    unstable.python312
-    unstable.python312Packages.uv
-    unstable.python312Packages.ruff
+    unstable.python314
+    unstable.uv
+    unstable.ruff
     nodejs
     deno
     yarn

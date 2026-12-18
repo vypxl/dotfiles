@@ -12,12 +12,9 @@ in
       enable = true;
       enableGitIntegration = true;
       options = {
-        enable = true;
-        options = {
-          line-numbers = true;
-          navigate = true;
-          dark = true;
-        };
+        line-numbers = true;
+        navigate = true;
+        dark = true;
       };
     };
 

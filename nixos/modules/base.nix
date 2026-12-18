@@ -22,7 +22,6 @@ in
     hardware.keyboard.qmk.enable = lib.mkIf isX86Linux true;
     hardware.keyboard.zsa.enable = lib.mkIf isX86Linux true;
     services.udev.packages = lib.optionals isX86Linux [ pkgs.via ];
-    services.gvfs.enable = true; # Support MTP file systems (e.g. Android file transfer mode)
 
     # Keep /tmp on disk (not RAM), clear it on every boot, and ignore atime during daily cleanup
     # so browsing/scanning /tmp doesn't keep stale directories alive indefinitely.
@@ -37,6 +36,7 @@ in
     environment.systemPackages =
       with pkgs;
       [
+        android-tools
         git
         vim
         wget
@@ -44,8 +44,6 @@ in
         ntfs3g
       ]
       ++ lib.optionals isX86Linux [
-        qmk-udev-rules
-        zsa-udev-rules
         via
         steam-run-free
       ];

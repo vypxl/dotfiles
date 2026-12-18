@@ -6,90 +6,6 @@
 }:
 let
   cfg = config.my;
-  context7-mcp = pkgs.writeShellScriptBin "context7-mcp" ''
-    set -euo pipefail
-
-    SERVICE="context7"
-    ACCOUNT="api-key"
-
-    get_key_from_keyring() {
-      ${pkgs.libsecret}/bin/secret-tool lookup service "$SERVICE" account "$ACCOUNT" 2>/dev/null || true
-    }
-
-    save_key_to_keyring() {
-      local key="$1"
-      echo -n "$key" | ${pkgs.libsecret}/bin/secret-tool store \
-        --label="Context7 API Key" \
-        service "$SERVICE" \
-        account "$ACCOUNT"
-    }
-
-    validate_api_key() {
-      local key="$1"
-      if [ -z "$key" ]; then
-        return 1
-      fi
-      local http_code
-      http_code=$(${pkgs.curl}/bin/curl -s -o /dev/null -w "%{http_code}" \
-        -X GET "https://context7.com/api/v1/search?query=test" \
-        -H "Authorization: Bearer $key")
-      [ "$http_code" = "200" ]
-    }
-
-    prompt_terminal() {
-      echo -n "Enter Context7 API Key: " >&2
-      read -rs key
-      echo >&2
-      echo "$key"
-    }
-
-    prompt_zenity() {
-      ${pkgs.zenity}/bin/zenity --entry \
-        --title="Context7 API Key" \
-        --text="Enter API key:" \
-        --hide-text \
-        2>/dev/null || true
-    }
-
-    prompt_for_key() {
-      if [ -n "''${DISPLAY:-}''${WAYLAND_DISPLAY:-}" ]; then
-        prompt_zenity
-      else
-        prompt_terminal
-      fi
-    }
-
-    prompt_and_validate() {
-      local key
-      key=$(prompt_for_key)
-
-      if [ -z "$key" ]; then
-        echo "Error: No API key provided." >&2
-        exit 1
-      fi
-
-      if ! validate_api_key "$key"; then
-        echo "Error: Invalid API key." >&2
-        exit 1
-      fi
-
-      save_key_to_keyring "$key"
-      echo "API key saved to keyring." >&2
-      echo "$key"
-    }
-
-    API_KEY=$(get_key_from_keyring)
-
-    if [ -z "$API_KEY" ]; then
-      API_KEY=$(prompt_and_validate)
-    elif ! validate_api_key "$API_KEY"; then
-      echo "Stored API key is invalid. Please enter a new one." >&2
-      API_KEY=$(prompt_and_validate)
-    fi
-
-    exec ${pkgs.nodejs}/bin/npx -y @upstash/context7-mcp --api-key "$API_KEY"
-  '';
-
   secret = pkgs.writeShellScriptBin "secret" ''
     #!${pkgs.bash}/bin/bash
     set -euo pipefail
@@ -198,33 +114,22 @@ let
   '';
 
   git-compact-status = pkgs.writeShellScriptBin "git-compact-status" ''
-    if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
-      exit 0
-    fi
-
-    if [ -n "$(git stash list)" ]; then
-      echo -n "$"
-    fi
-
-    if [ -n "$(git diff --name-only)" ]; then
-      echo -n "!"
-    fi
-
-    if [ -n "$(git diff --name-only --staged)" ]; then
-      echo -n "+"
-    fi
-
-    if [ -n "$(git ls-files --others --exclude-standard)" ]; then
-      echo -n "?"
-    fi
-
-    if [ -n "$(git rev-list @{u}..HEAD 2>/dev/null)" ]; then
-      echo -n "↑"
-    fi
-
-    if [ -n "$(git rev-list HEAD..@{u} 2>/dev/null)" ]; then
-      echo -n "↓"
-    fi
+    # Zellij only needs the flags. Fish also reads the branch on the first line.
+    git --no-optional-locks status --porcelain=v2 --branch --show-stash 2>/dev/null |
+      ${pkgs.gawk}/bin/awk -v mode="$1" '
+        /^# branch.head / { branch = ($3 == "(detached)" ? "HEAD" : $3) }
+        /^# branch.ab /   { if ($3 != "+0") ahead = "↑"; if ($4 != "-0") behind = "↓" }
+        /^# stash /       { stash = "$" }
+        /^[12u] / {
+          if (substr($2, 1, 1) != ".") staged = "+"
+          if (substr($2, 2, 1) != ".") modified = "!"
+        }
+        /^\? / { untracked = "?" }
+        END {
+          if (mode == "--branch" && branch != "") print branch
+          printf "%s", stash modified staged untracked ahead behind
+        }
+      '
   '';
 in
 {
@@ -236,7 +141,6 @@ in
     home.packages = [
       git-compact-status
       secret
-      context7-mcp
     ];
   };
 }

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -25,7 +24,5 @@ in
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGdcyJt7QCpshfGWnjWsomJ3EbZI3k/xuWVdcpOP57TL thomas@vypxl.io"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPy8CJvxjK1mPCHym+pBVoKeNNYRP9cfRY2k5yF7Io9s thomas@nunu.ai"
     ];
-
-    networking.firewall.allowedTCPPorts = [ 22 ];
   };
 }

@@ -64,7 +64,6 @@ local function setup_lspconfig()
     "hls",
     "html",
     "jsonls",
-    "pyright",
     "marksman",
     "nil_ls",
     "solargraph",
@@ -75,6 +74,10 @@ local function setup_lspconfig()
     "ts_ls",
     "yamlls",
   }
+
+  if vim.fn.executable "pyright-langserver" == 1 then
+    table.insert(servers, "pyright")
+  end
 
   lspconfig.rust_analyzer.setup {
     on_attach = on_attach,

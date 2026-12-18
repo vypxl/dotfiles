@@ -1,4 +1,8 @@
-{ runCommand, fetchurl, imagemagick }:
+{
+  runCommand,
+  fetchurl,
+  imagemagick,
+}:
 let
   train = fetchurl {
     url = "https://www.ghibli.jp/gallery/chihiro043.jpg";

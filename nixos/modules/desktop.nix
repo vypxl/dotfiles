@@ -51,6 +51,7 @@ in
     ];
 
     services.fwupd.enable = true;
+    services.gvfs.enable = true; # MTP and other desktop mounts
     services.udisks2.enable = true;
     services.upower.enable = true;
 

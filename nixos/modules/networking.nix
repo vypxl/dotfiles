@@ -14,7 +14,7 @@ in
     dns.enable = mkEnableOption "Enable custom DNS";
     dns.servers = mkOption {
       type = types.listOf types.str;
-      default = [ "mullvad-extend-doh" "cloudflare-security" ];
+      default = [ "cloudflare-security" ];
     };
   };
 
@@ -33,13 +33,6 @@ in
       enable = true;
       # Do not timeout, just reject
       rejectPackets = true;
-      # Allow local network access
-      extraCommands = ''
-        iptables -A nixos-fw -p tcp --source 192.168.0.0/16 --dport 8000:8000 -j nixos-fw-accept
-      '';
-      extraStopCommands = ''
-        iptables -D nixos-fw -p tcp --source 192.168.0.0/16 --dport 8000:8000 nixos-fw-accept || true
-      '';
     };
 
     # custom dns
@@ -69,17 +62,13 @@ in
             "https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md"
             "https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md"
           ];
-          cache_file = "/var/lib/dnscrypt-proxy2/public-resolvers.md";
+          cache_file = "/var/cache/dnscrypt-proxy/public-resolvers.md";
           minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
         };
 
         # You can choose a specific set of servers from https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
         server_names = cfg.dns.servers;
       };
-    };
-
-    systemd.services.dnscrypt-proxy2.serviceConfig = mkIf cfg.dns.enable {
-      StateDirectory = "dnscrypt-proxy";
     };
   };
 }

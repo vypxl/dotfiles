@@ -4,13 +4,14 @@ echo
 set_color -o yellow
 echo -n (prompt_pwd)
 
-if git rev-parse --is-inside-work-tree &>/dev/null
+set -l repo (git compact-status --branch)
+if set -q repo[1]
   set_color -o brmagenta
   echo -n '  '
-  echo -n (git rev-parse --abbrev-ref HEAD 2>/dev/null)
+  echo -n $repo[1]
   echo -n ' '
   set_color -o red
-  git compact-status
+  echo -n $repo[2]
 end
 
 set_color -o green

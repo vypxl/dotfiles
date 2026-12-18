@@ -26,6 +26,11 @@ in
         "--smart-case"
       ];
     };
+    programs.yazi = {
+      enable = true;
+      enableFishIntegration = true;
+      shellWrapperName = "yy";
+    };
     programs.zoxide.enable = true;
   };
 }

@@ -11,12 +11,10 @@ in
   imports = [
     dankMaterialShell.homeModules.dank-material-shell
     ./modules/ai.nix
-    ./modules/android.nix
     ./modules/bat.nix
     ./modules/desktop.nix
     ./modules/direnv.nix
     ./modules/dotfiles.nix
-    ./modules/file-templates.nix
     ./modules/fish.nix
     ./modules/git.nix
     ./modules/gnome-keyring.nix
@@ -54,7 +52,6 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf (cfg.minimal.enable || cfg.desktop.enable) {
-      # (lib.mkIf cfg.minilmal.enable {
       xdg.enable = true;
       home.sessionVariables.EDITOR = "nvim";
 
@@ -63,7 +60,6 @@ in
       my.bat.enable = true;
       my.direnv.enable = true;
       my.fish.enable = true;
-      my.file-templates.enable = true;
       my.git.enable = true;
       my.helix.enable = true;
       my.lazygit.enable = true;

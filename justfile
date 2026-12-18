@@ -32,6 +32,12 @@ tf-apply:
   cd terraform && terraform apply
 
 get-kubeconfig-armada:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  umask 077
+  tmp=$(mktemp .kubectl.yaml.XXXXXXXX)
+  trap 'rm -f -- "$tmp"' EXIT
   ssh lab.vypxl.io cat /etc/rancher/k3s/k3s.yaml \
-    | sed 's|server: https://127.0.0.1:6443|server: https://lab.vypxl.io:6443|' \
-    > .kubectl.yaml
+    | sed 's|server: https://127\.0\.0\.1:6443|server: https://lab.vypxl.io:6443|' > "$tmp"
+  grep -Fq 'server: https://lab.vypxl.io:6443' "$tmp"
+  mv -fT -- "$tmp" .kubectl.yaml

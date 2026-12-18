@@ -32,8 +32,14 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
     dankMaterialShell = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+      url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dux-files = {
+      url = "github:duxlabs-dev/dux-files/v2.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dux-qt-runtime.follows = "dankMaterialShell/dux-qt-runtime";
+      inputs.dank-qml-common.follows = "dankMaterialShell/dank-qml-common";
     };
   };
 

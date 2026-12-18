@@ -4,7 +4,7 @@
 // ! PLACE YOUR CUSTOM CONFIGURATION ELSEWHERE !
 
 layout {
-    gaps 4
+    gaps 10
 
     border {
         width 2
@@ -16,8 +16,13 @@ layout {
 }
 
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 10
     clip-to-geometry true
     tiled-state true
     draw-border-with-background false
+}
+
+layer-rule {
+    match namespace="^dms:notification-popup$"
+    block-out-from "screencast"
 }

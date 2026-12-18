@@ -4,9 +4,10 @@ This repo contains my linux configuration files.
 
 Currently, we have a NixOS flake configuration for all of my systems, distinguished by hostname.
 
-It features a fully fledged desktop environment based on Hyprland, with all the bells and whistles.
+It features a Niri desktop with Dux Shell, Dux Files, Dux Search and Dux Calendar.
+Run `dms plugins restore` after the first login to install the pinned shell plugins.
 
-When using full disk encryption, autologin can be enabled to boot into Hyprland (and an unlocked gnome-keyring)
+When using full disk encryption, autologin can be enabled to boot into Niri (and an unlocked gnome-keyring)
 with just entering the passphrase for LUKS, no further password prompting.
 
 A bunch of userspace programs are also configured. Most of them using their home-manager modules, but

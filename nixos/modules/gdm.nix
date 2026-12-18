@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
   cfg = config.my;
-  session = if cfg.hyprland.enable then "hyprland-uwsm" else (if cfg.niri.enable then "niri" else "");
+  session = if cfg.niri.enable then "niri" else "";
   username = "thomas";
 in
 {

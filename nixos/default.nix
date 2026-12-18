@@ -60,7 +60,7 @@ in
     (lib.mkIf cfg.desktop.enable {
       my.audio.enable = lib.mkDefault true;
       my.bluetooth.enable = lib.mkDefault true;
-      my.hyprland.enable = lib.mkDefault true;
+      my.niri.enable = lib.mkDefault true;
       my.gdm.enable = lib.mkDefault true;
       my.networking.dns.enable = lib.mkDefault true;
       my.performance.enable = lib.mkDefault true;

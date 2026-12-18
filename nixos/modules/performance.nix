@@ -50,7 +50,7 @@ in
         "--prefer"
         "(next-server|^node$|rust-lld|rustc|rust-analyzer|vtsls|tsgo|tsserver|cc1plus|ld\\.lld|clang|cargo)"
         "--avoid"
-        "(niri|Hyprland|dms|quickshell|cursor|kitty|pipewire|wireplumber|systemd)"
+        "(niri|dms|cursor|kitty|pipewire|wireplumber|systemd)"
       ];
     };
   };

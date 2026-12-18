@@ -82,12 +82,8 @@ let
     unstable.ferdium
     unstable.godot
     google-chrome
-    nautilus # file manager
-    nautilus-open-any-terminal # to open kitty instead of gnome-terminal
     unstable.stremio-linux-shell
-    sushi # previewer for nautilus
     obsidian
-    pavucontrol
     ripdrag
     satty # screenshot editor
     spotifywm

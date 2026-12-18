@@ -30,9 +30,6 @@
 
   my.bundle.desktop.enable = true;
 
-  my.niri.enable = true;
-  my.hyprland.enable = false;
-
   my.boot.splash = true;
   my.boot.limit-entries = 2;
   my.gdm.autologin = true;
@@ -42,7 +39,6 @@
   environment.systemPackages = with pkgs; [
     _1password-gui
     _1password-cli
-    unstable.stretchly
   ];
 
   services.printing.enable = true;

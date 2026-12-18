@@ -41,7 +41,6 @@
   "acSuspendTimeout": 1800,
   "lockBeforeSuspend": true,
   "fadeToLockGracePeriod": 20,
-  "matugenTemplateNeovim": true,
   "notificationPopupPosition": -1,
   "osdPowerProfileEnabled": true,
   "powerMenuDefaultAction": "lock",
@@ -79,7 +78,7 @@
         {
           "id": "focusedWindow",
           "enabled": false,
-          "focusedWindowCompactMode": true
+          "focusedWindowShowAppName": false
         }
       ],
       "centerWidgets": [
@@ -105,17 +104,31 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
-          "enabled": true
-        },
-        {
-          "id": "memUsage",
-          "enabled": true
-        },
-        {
-          "id": "diskUsage",
+          "id": "sysmon",
           "enabled": true,
-          "mountPath": "/"
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            },
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            },
+            {
+              "device": "disk",
+              "vals": [
+                "space"
+              ],
+              "mount": "/"
+            }
+          ],
+          "label": "both"
         },
         {
           "id": "idleInhibitor",
@@ -137,7 +150,9 @@
         },
         {
           "id": "battery",
-          "enabled": true
+          "enabled": true,
+          "showBatteryPowerCharging": true,
+          "showBatteryPowerDischarging": true
         }
       ],
       "spacing": 0,
@@ -182,7 +197,7 @@
   "frameThickness": 2,
   "frameLauncherArcExtender": true,
   "frameBarInsetPadding": 0,
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -209,10 +224,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -440,5 +457,21 @@
         "syncPositionAcrossScreens": true
       }
     }
-  ]
+  ],
+  "motionDuration": 0,
+  "batteryNotifyLow": true,
+  "batteryLowThreshold": 30,
+  "batteryNotifyCritical": true,
+  "batteryCriticalThreshold": 10,
+  "calendarBackend": "dankcal",
+  "muxType": "zellij",
+  "dankLauncherV2IncludeFilesInAll": true,
+  "dankLauncherV2IncludeFoldersInAll": true,
+  "niriLayoutGapsOverride": 10,
+  "niriLayoutRadiusOverride": 10,
+  "matugenTemplateNeovim": false,
+  "matugenTemplateKitty": false,
+  "matugenTemplateGtk": false,
+  "matugenTemplateZed": false,
+  "matugenTemplateHyprland": false
 }

@@ -63,6 +63,9 @@ in
       my.gdm.enable = lib.mkDefault true;
       my.networking.dns.enable = lib.mkDefault true;
       my.performance.enable = lib.mkDefault true;
+
+      security.tpm2.enable = true;
+      users.users.thomas.extraGroups = [ "tss" ];
     })
   ];
 }

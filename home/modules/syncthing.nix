@@ -13,7 +13,8 @@ in
   };
 
   config = lib.mkIf cfg.syncthing.enable {
-    home.packages = [ pkgs.syncthingtray-minimal ];
+    # Use unstable until nixos-26.11 fixes the qtutilities patch hash.
+    home.packages = [ pkgs.unstable.syncthingtray-minimal ];
     services.syncthing = {
       enable = true;
     };

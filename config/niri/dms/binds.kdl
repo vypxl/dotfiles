@@ -2,6 +2,11 @@ binds {
     Mod+L hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
     Mod+X hotkey-overlay-title="Power Menu: Toggle" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Mod+space hotkey-overlay-title="App Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+S hotkey-overlay-title="Toggle Scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "toggle" ""; }
+    Mod+Shift+S hotkey-overlay-title="Move to Scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "move" ""; }
+    Mod+Ctrl+S hotkey-overlay-title="Restore from Scratchpad" { spawn "dms" "ipc" "call" "scratchpad" "restore"; }
+    Mod+J hotkey-overlay-title="Zellij Sessions" { spawn "dms" "ipc" "call" "mux" "toggle"; }
+    Mod+D hotkey-overlay-title="Search Files" { spawn "dms" "ipc" "call" "spotlight" "toggleWith" "files"; }
     Mod+0 { focus-workspace 10; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -69,28 +74,28 @@ binds {
     Mod+T { toggle-column-tabbed-display; }
     Mod+Up { focus-window-up; }
     Mod+W { close-window; }
-    Alt+Print hotkey-overlay-title="Edit Screenshot" { spawn "sh" "-c" "niri msg action screenshot --show-pointer false --path - | satty -f - --early-exit --initial-tool arrow --copy-command wl-copy --actions-on-enter save-to-clipboard --actions-on-escape save-to-clipboard"; }
-    Ctrl+Print { screenshot-screen; }
-    Mod+P { screenshot; }
-    Print { screenshot; }
+    Alt+Print hotkey-overlay-title="Annotate Screenshot" { spawn "dms" "screenshot" "draw" "--no-file"; }
+    Ctrl+Print { spawn "dms" "screenshot" "full"; }
+    Mod+P { spawn "dms" "screenshot"; }
+    Print { spawn "dms" "screenshot"; }
     Mod+Shift+E hotkey-overlay-title="Quit" { quit; }
     Mod+Shift+Q { quit; }
-    Cancel { spawn "playerctl" "next"; }
+    Cancel { spawn "dms" "ipc" "call" "mpris" "next"; }
     Mod+A hotkey-overlay-title="Edit Screenshot" { spawn "sh" "-c" "wl-paste -t image/png | satty -f - --early-exit --initial-tool arrow --copy-command wl-copy --actions-on-enter save-to-clipboard --actions-on-escape save-to-clipboard"; }
     Mod+Alt+P hotkey-overlay-title="Edit Screenshot" { spawn "sh" "-c" "wl-paste -t image/png | satty -f - --early-exit --initial-tool arrow --copy-command wl-copy --actions-on-enter save-to-clipboard --actions-on-escape save-to-clipboard"; }
     Mod+H hotkey-overlay-title="AI Chat" { spawn "kitty" "--class" "floating" "aichat"; }
     Mod+Odiaeresis hotkey-overlay-title="Edit Screenshot" { spawn "sh" "-c" "wl-paste -t image/png | satty -f - --early-exit --initial-tool arrow --copy-command wl-copy --actions-on-enter save-to-clipboard --actions-on-escape save-to-clipboard"; }
     Mod+Return hotkey-overlay-title="Open Terminal: kitty" { spawn "kitty"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
-    XF86AudioMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
-    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
-    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
-    XF86Go { spawn "playerctl" "play-pause"; }
-    XF86Messenger { spawn "playerctl" "previous"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -d '*b*' s 5%-"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "brightnessctl -d '*b*' s +5%"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+    XF86Go { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86Messenger { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
     Mod+Ctrl+Shift+Alt+Delete { quit skip-confirmation=true; }
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+Slash { show-hotkey-overlay; }

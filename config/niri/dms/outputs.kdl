@@ -13,7 +13,7 @@ output "DP-11" {
 }
 
 output "DP-10" {
-    mode "3440x1440@100.000"
+    mode "3440x1440@143.975"
     scale 1
     position x=1646 y=0
 }

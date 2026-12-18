@@ -16,10 +16,8 @@ in
     ./modules/desktop.nix
     ./modules/direnv.nix
     ./modules/dotfiles.nix
-    ./modules/dunst.nix
     ./modules/file-templates.nix
     ./modules/fish.nix
-    ./modules/fuzzel.nix
     ./modules/git.nix
     ./modules/gnome-keyring.nix
     ./modules/helix.nix
@@ -33,8 +31,6 @@ in
     ./modules/ssh.nix
     ./modules/syncthing.nix
     ./modules/vim.nix
-    ./modules/waybar.nix
-    ./modules/wlogout.nix
     ./modules/xdg.nix
     ./modules/xkb.nix
     ./modules/yamllint.nix

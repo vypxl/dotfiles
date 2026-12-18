@@ -12,6 +12,7 @@ in
     xdg.mimeApps = {
       enable = true;
       defaultApplications = lib.concatMapAttrs (key: list: lib.genAttrs list (_: key)) {
+        "dev.duxlabs.files.desktop" = [ "inode/directory" ];
         "dev.zed.Zed.desktop" = [
           "text/plain"
           "application/json"

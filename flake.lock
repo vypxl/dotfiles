@@ -76,15 +76,15 @@
       "locked": {
         "lastModified": 1797534298,
         "narHash": "sha256-vHWpgtvhaxzwcLhjJ9/ZbW0zItfP4W5VfXVxheklPmw=",
-        "owner": "AvengeMedia",
-        "repo": "DankMaterialShell",
+        "owner": "duxlabs-dev",
+        "repo": "dux-shell",
         "rev": "83d492c64041e891cecec09d661da70e71d00f93",
         "type": "github"
       },
       "original": {
-        "owner": "AvengeMedia",
+        "owner": "duxlabs-dev",
         "ref": "stable",
-        "repo": "DankMaterialShell",
+        "repo": "dux-shell",
         "type": "github"
       }
     },
@@ -105,6 +105,35 @@
       "original": {
         "owner": "nix-community",
         "repo": "disko",
+        "type": "github"
+      }
+    },
+    "dux-files": {
+      "inputs": {
+        "dank-qml-common": [
+          "dankMaterialShell",
+          "dank-qml-common"
+        ],
+        "dux-qt-runtime": [
+          "dankMaterialShell",
+          "dux-qt-runtime"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797534667,
+        "narHash": "sha256-suQwtuDtbSCCQu9M8if9W16Lq03SsrNrvqIFZf8vHH8=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-files",
+        "rev": "bc76c60ffb64d74d1a125a2dbd43faedc472917c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "ref": "v2.2.0",
+        "repo": "dux-files",
         "type": "github"
       }
     },
@@ -370,6 +399,7 @@
         "antigravity-nix": "antigravity-nix",
         "dankMaterialShell": "dankMaterialShell",
         "disko": "disko",
+        "dux-files": "dux-files",
         "flake-utils": "flake-utils_2",
         "home-manager": "home-manager",
         "kache": "kache",

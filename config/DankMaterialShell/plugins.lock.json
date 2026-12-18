@@ -1,0 +1,30 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "asusControlCenter": {
+      "repo": "https://github.com/pseudofractal/AsusControl",
+      "commit": "183cf86b02015cf0467393e8fdb903d81a895166"
+    },
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "de6dbd59b7630e897a50e107f704c1cd4a131128"
+    },
+    "emojiLauncher": {
+      "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
+      "commit": "2951ec7f823c983c11b6b231403581a386a7c9f6"
+    },
+    "niriWindows": {
+      "repo": "https://github.com/rochacbruno/DankNiriWindows",
+      "commit": "b845277ad505556caff828241ec6a80a75f0e034"
+    },
+    "wallpaperDiscovery": {
+      "repo": "https://github.com/lucyfire/dms-plugins",
+      "path": "wallpaperDiscovery",
+      "commit": "c463cf2364567bf77ded1e52dbf09c5cf0b9d28e"
+    },
+    "webSearch": {
+      "repo": "https://github.com/devnullvoid/dms-web-search",
+      "commit": "81ccd9fd8249b3c9ef40dde42549f807e36ae3e3"
+    }
+  }
+}

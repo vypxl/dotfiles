@@ -4,10 +4,6 @@
     "trigger": "=",
     "noTrigger": true
   },
-  "dankBatteryAlerts": {
-    "enabled": true,
-    "warningThreshold": 30
-  },
   "emojiLauncher": {
     "enabled": true,
     "noTrigger": false,
@@ -37,13 +33,6 @@
   },
   "asusControlCenter": {
     "enabled": true
-  },
-  "displaySettings": {
-    "enabled": true
-  },
-  "powerUsagePlugin": {
-    "enabled": true,
-    "refreshInterval": 10
   },
   "wallpaperDiscovery": {
     "enabled": true,

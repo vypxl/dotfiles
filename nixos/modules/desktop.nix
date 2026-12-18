@@ -2,28 +2,38 @@
   config,
   lib,
   pkgs,
+  dux-files,
   ...
 }:
 let
   cfg = config.my;
-  desktop-enabled = cfg.hyprland.enable || cfg.niri.enable;
 in
 {
-  options.my = with lib; {
-    hyprland.enable = mkEnableOption "hyprland";
-    niri.enable = mkEnableOption "niri";
-  };
+  options.my.niri.enable = lib.mkEnableOption "niri";
 
-  config = lib.mkIf desktop-enabled {
-    programs.hyprland = lib.mkIf cfg.hyprland.enable {
+  config = lib.mkIf cfg.niri.enable {
+    programs.niri = {
       enable = true;
-      xwayland.enable = true;
-      withUWSM = true;
+      useNautilus = false;
     };
 
-    programs.niri = lib.mkIf cfg.niri.enable {
+    programs.dux-files = {
       enable = true;
+      package = dux-files.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      systemd.enable = true;
+      portal.enable = true;
     };
+    # Niri defaults to GTK when useNautilus is off. Keep GTK as a fallback.
+    xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
+      "dfiles"
+      "gtk"
+    ];
+
+    programs.dux-calendar = {
+      enable = true;
+      systemd.enable = true;
+    };
+    programs.dux-search.enable = true;
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -41,7 +51,6 @@ in
     ];
 
     services.fwupd.enable = true;
-    services.playerctld.enable = true;
     services.udisks2.enable = true;
     services.upower.enable = true;
 
@@ -49,8 +58,7 @@ in
     # Otherwise we can't run it via polkit
     environment.systemPackages = [
       pkgs.gparted
-    ]
-    # xwayland for niri
-    ++ (if cfg.niri.enable then [ pkgs.xwayland-satellite ] else [ ]);
+      pkgs.xwayland-satellite
+    ];
   };
 }

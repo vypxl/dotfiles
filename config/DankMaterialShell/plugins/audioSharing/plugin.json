@@ -1,0 +1,15 @@
+{
+  "id": "audioSharing",
+  "name": "Shared Audio",
+  "description": "Play audio on multiple outputs and adjust each volume.",
+  "version": "1.1.0",
+  "author": "Thomas",
+  "type": "composite",
+  "capabilities": ["control-center", "daemon"],
+  "components": {
+    "widget": "./SharedAudio.qml",
+    "daemon": "./backend/Routing.qml"
+  },
+  "icon": "speaker_group",
+  "requires": ["pw-cli", "pw-metadata"]
+}

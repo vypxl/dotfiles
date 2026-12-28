@@ -37,5 +37,8 @@
   "wallpaperDiscovery": {
     "enabled": true,
     "downloadLocation": "~/Pictures/wallpapers"
+  },
+  "audioSharing": {
+    "enabled": true
   }
 }

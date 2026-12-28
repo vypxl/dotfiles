@@ -60,28 +60,31 @@ spec:
               mountPath: /app/cache
           resources:
             limits:
-              memory: 128Mi
-              cpu: 200m
+              memory: 384Mi
+              cpu: "1"
             requests:
-              memory: 64Mi
-              cpu: 10m
+              memory: 128Mi
+              cpu: 50m
           # On the first v3 boot, allow time to download and run the upgrader.
           startupProbe:
             httpGet:
               path: /health
               port: http
             periodSeconds: 5
+            timeoutSeconds: 5
             failureThreshold: 60
           livenessProbe:
             httpGet:
               path: /health
               port: http
             periodSeconds: 10
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /health
               port: http
             periodSeconds: 10
+            timeoutSeconds: 5
   volumeClaimTemplates:
     - metadata:
         name: pocket-id-data

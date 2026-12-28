@@ -204,17 +204,17 @@ spec:
               drop:
                 - ALL
           startupProbe:
-            exec:
-              command:
-                - headscale
-                - health
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 3
             failureThreshold: 30
             periodSeconds: 10
           livenessProbe:
-            exec:
-              command:
-                - headscale
-                - health
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 3
             periodSeconds: 30
           readinessProbe:
             httpGet:

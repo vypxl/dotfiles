@@ -18,12 +18,10 @@ in
       llm-agents.antigravity-cli
       unstable.aichat
       unstable.code-cursor
-      llm-agents.cursor-agent
       llm-agents.chatgpt
       llm-agents.codex
       llm-agents.opencode2
       llm-agents.opencode2-desktop
-      llm-agents.orca
       (google-antigravity-no-fhs.override {
         useUserProfile = false;
       })

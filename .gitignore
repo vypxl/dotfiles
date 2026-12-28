@@ -14,3 +14,4 @@ terraform/generated/
 # Kubernetes
 .kubectl.yaml
 .kubectl.yaml.*
+/pocket-id-backup*.zip

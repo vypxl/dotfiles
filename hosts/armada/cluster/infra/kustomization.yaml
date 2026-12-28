@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - coredns-custom.yaml
   - cert-manager.yaml
+  - cloudflared.yaml
   - keel.yaml
   - postgres-operator.yaml
   - rbac.yaml

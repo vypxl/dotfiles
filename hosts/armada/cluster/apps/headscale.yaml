@@ -44,7 +44,7 @@ data:
           - 2606:4700:4700::1001
 
     oidc:
-      issuer: "https://id.${DOMAIN}"
+      issuer: "https://id.meyleh.me"
       client_id: "1736e16a-c3bc-476d-be28-cf65503f899b"
       scope: ["openid", "profile", "email", "groups"]
       email_verified_required: false
@@ -81,7 +81,7 @@ data:
 
     oidc:
       enabled: true
-      issuer: "https://id.${DOMAIN}"
+      issuer: "https://id.meyleh.me"
       use_pkce: true
       scope: "openid email profile"
 ---
@@ -159,6 +159,8 @@ spec:
       app.kubernetes.io/name: headscale
   template:
     metadata:
+      annotations:
+        meyleh.me/oidc-issuer: "https://id.meyleh.me"
       labels:
         app.kubernetes.io/name: headscale
     spec:

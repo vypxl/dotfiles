@@ -18,7 +18,7 @@ locals {
 
 variable "published_apps" {
   type        = set(string)
-  default     = ["cirprin-os.meyleh.me"]
+  default     = ["cirprin-os.meyleh.me", "id.meyleh.me"]
   description = "Exact public hostnames on Armada. All other traffic receives a 404."
 }
 

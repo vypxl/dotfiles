@@ -2,7 +2,7 @@
 
 ## TinyAuth & Pocket ID
 
-- Open `https://id.lab.vypxl.io/setup` and create admin account
+- On a fresh installation, open `https://id.meyleh.me/setup` and create the admin account.
 
 In the Pocket ID admin UI:
 

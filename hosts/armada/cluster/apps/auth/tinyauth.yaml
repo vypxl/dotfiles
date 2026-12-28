@@ -34,11 +34,11 @@ spec:
             - name: TINYAUTH_APPURL
               value: "https://auth.${DOMAIN}"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL
-              value: "https://id.${DOMAIN}/authorize"
+              value: "https://id.meyleh.me/authorize"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL
-              value: "https://id.${DOMAIN}/api/oidc/token"
+              value: "https://id.meyleh.me/api/oidc/token"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL
-              value: "https://id.${DOMAIN}/api/oidc/userinfo"
+              value: "https://id.meyleh.me/api/oidc/userinfo"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_REDIRECTURL
               value: "https://auth.${DOMAIN}/api/oauth/callback/pocketid"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_SCOPES

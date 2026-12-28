@@ -18,7 +18,7 @@ In this directory Terraform reads two Git-ignored files automatically.
 - `terraform.tfvars` contains `cloudflare_account_id`.
 - `secrets.auto.tfvars` contains `cloudflare_api_token`. Keep mode `0600`.
   Scope the token to the account owning `meyleh.me` with
-  [Cloudflare Tunnel Write](https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/)
+  [Cloudflare Tunnel Write](https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/) and Workers Scripts Edit,
   plus Zone Read and DNS Edit for this zone.
 
 On a fresh checkout, if those values are already in the parent stack's
@@ -41,8 +41,24 @@ using the Armada kubeconfig. Run `terraform test` for the mock plans.
   it through DDNS and import it again before applying.
 - `vpn.meyleh.me` points to `lab.meyleh.me`. Both are DNS-only.
 - Proton Mail DNS stays outside Terraform.
-- `cirprin-os.meyleh.me` uses the tunnel directly to the Dungeon Service
-  on port 3000. Other hostnames reaching this tunnel receive a 404.
+- The tunnel serves `cirprin-os.meyleh.me` from the Dungeon Service on
+  port 3000 and `id.meyleh.me` from Pocket ID on port 1411. Other
+  hostnames reaching this tunnel receive a 404.
+
+## Tailscale discovery
+
+Cloudflare provisions DNS and TLS for the Worker custom domain `meyleh.me`.
+The Worker serves only `GET /.well-known/webfinger` and advertises
+`https://id.meyleh.me` for accounts at this domain. It does no account
+lookup or authentication. All other paths return 404.
+
+Run `node webfinger.test.mjs` here. Before [Tailscale signup](https://tailscale.com/docs/integrations/identity/custom-oidc),
+check that the live issuer matches the discovery response.
+
+```sh
+curl -fsS 'https://meyleh.me/.well-known/webfinger?resource=acct:user@meyleh.me' | jq -r '.links[0].href'
+curl -fsS https://id.meyleh.me/.well-known/openid-configuration | jq -r .issuer
+```
 
 ## Credentials and updates
 
@@ -61,8 +77,11 @@ to write-only data on its own.
 
 ## Publication
 
-Coordinate the Pocket ID URL, passkeys and OIDC migration separately.
-To publish it, add `"id.meyleh.me"` alongside `"cirprin-os.meyleh.me"` in
-`published_apps` in `armada.tf`, update the publication test and review the
-plan. Removing a hostname withdraws its DNS record and route. Add origins
-individually and import any existing records before managing them.
+Apply the tunnel routes before pushing the Flux changes. Check the issuer
+after Pocket ID rolls out, then switch Armada's NixOS configuration so K3s
+trusts the same issuer. Keep the certificate-based kubeconfig accessible.
+Each user needs a new passkey on the new domain. See the
+[Pocket ID recovery guide](https://pocket-id.org/docs/troubleshooting/account-recovery).
+
+Removing a hostname from `published_apps` withdraws its DNS record and route.
+Add origins individually and import any existing records before managing them.

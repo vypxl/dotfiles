@@ -27,14 +27,17 @@ run "current_publication" {
 
   assert {
     condition = (
-      length(cloudflare_dns_record.armada) == 1 &&
+      length(cloudflare_dns_record.armada) == 2 &&
       cloudflare_dns_record.armada["cirprin-os.meyleh.me"].proxied &&
-      length(cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress) == 2 &&
+      cloudflare_dns_record.armada["id.meyleh.me"].proxied &&
+      length(cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress) == 3 &&
       cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[0].hostname == "cirprin-os.meyleh.me" &&
       cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[0].service == "http://morgaraks-dungeon.default.svc.cluster.local:3000" &&
-      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[1].service == "http_status:404"
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[1].hostname == "id.meyleh.me" &&
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[1].service == "http://pocket-id.auth.svc.cluster.local:1411" &&
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[2].service == "http_status:404"
     )
-    error_message = "Only Cirprin should be public by default, with a final 404 rule."
+    error_message = "Only Cirprin and Pocket ID should be public, with a final 404 rule."
   }
 
   assert {

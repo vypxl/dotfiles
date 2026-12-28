@@ -105,6 +105,11 @@ data:
           memory: true
           showLabel: true
   services.yaml: |
+    - Auth:
+        - Pocket ID:
+            icon: pocket-id
+            href: "https://id.meyleh.me"
+            description: OIDC identity provider
     - Games:
         - Minecraft:
             icon: minecraft
@@ -131,6 +136,8 @@ spec:
       app.kubernetes.io/name: homepage
   template:
     metadata:
+      annotations:
+        meyleh.me/oidc-issuer: "https://id.meyleh.me"
       labels:
         app.kubernetes.io/name: homepage
     spec:

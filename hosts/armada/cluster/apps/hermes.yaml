@@ -38,7 +38,7 @@ spec:
             - name: HERMES_DASHBOARD_PORT
               value: "9119"
             - name: HERMES_DASHBOARD_OIDC_ISSUER
-              value: "https://id.lab.vypxl.io"
+              value: "https://id.meyleh.me"
             - name: HERMES_DASHBOARD_OIDC_CLIENT_ID
               value: "hermes"
             - name: HERMES_DASHBOARD_OIDC_SCOPES

@@ -47,7 +47,7 @@ spec:
               protocol: TCP
           env:
             - name: APP_URL
-              value: "https://id.${DOMAIN}"
+              value: "https://id.meyleh.me"
             - name: TRUST_PROXY
               value: "true"
           envFrom:
@@ -94,7 +94,7 @@ spec:
           requests:
             storage: 2Gi
 ---
-# ─── Pocket ID Service ───────────────────────────────────────────────────────
+# Cloudflare Tunnel routes id.meyleh.me directly to this Service.
 apiVersion: v1
 kind: Service
 metadata:
@@ -109,35 +109,3 @@ spec:
     - name: http
       port: 1411
       targetPort: http
----
-# ─── Pocket ID Ingress ───────────────────────────────────────────────────────
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: pocket-id
-  namespace: auth
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-    gethomepage.dev/enabled: "true"
-    gethomepage.dev/group: "Auth"
-    gethomepage.dev/name: "Pocket ID"
-    gethomepage.dev/icon: "pocket-id"
-    gethomepage.dev/href: "https://id.${DOMAIN}"
-    gethomepage.dev/description: "OIDC identity provider"
-spec:
-  ingressClassName: traefik
-  rules:
-    - host: "id.${DOMAIN}"
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: pocket-id
-                port:
-                  number: 1411
-  tls:
-    - secretName: pocket-id-tls
-      hosts:
-        - "id.${DOMAIN}"

@@ -20,7 +20,7 @@
     enable = true;
     oidc = {
       enable = true;
-      issuerUrl = "https://id.lab.vypxl.io";
+      issuerUrl = "https://id.meyleh.me";
       clientId = "kubernetes";
     };
     flux = {

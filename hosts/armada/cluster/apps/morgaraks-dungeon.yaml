@@ -106,28 +106,3 @@ spec:
     - name: http
       port: 3000
       targetPort: http
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: morgaraks-dungeon
-  namespace: default
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-spec:
-  ingressClassName: traefik
-  rules:
-    - host: "cirprin-os.meyleh.me"
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: morgaraks-dungeon
-                port:
-                  number: 3000
-  tls:
-    - secretName: morgaraks-dungeon-tls
-      hosts:
-        - "cirprin-os.meyleh.me"

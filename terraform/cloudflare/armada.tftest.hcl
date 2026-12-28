@@ -15,6 +15,37 @@ override_data {
   }
 }
 
+override_data {
+  target = data.cloudflare_dns_record.wan
+  values = {
+    content = "192.0.2.10"
+  }
+}
+
+run "current_publication" {
+  command = plan
+
+  assert {
+    condition = (
+      length(cloudflare_dns_record.armada) == 1 &&
+      cloudflare_dns_record.armada["cirprin-os.meyleh.me"].proxied &&
+      length(cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress) == 2 &&
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[0].hostname == "cirprin-os.meyleh.me" &&
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[0].service == "http://morgaraks-dungeon.default.svc.cluster.local:3000" &&
+      cloudflare_zero_trust_tunnel_cloudflared_config.armada.config.ingress[1].service == "http_status:404"
+    )
+    error_message = "Only Cirprin should be public by default, with a final 404 rule."
+  }
+
+  assert {
+    condition = (
+      !cloudflare_dns_record.lab.proxied && cloudflare_dns_record.lab.content == "192.0.2.10" &&
+      !cloudflare_dns_record.vpn.proxied && cloudflare_dns_record.vpn.content == "lab.meyleh.me"
+    )
+    error_message = "The dynamic home address and VPN must remain DNS-only."
+  }
+}
+
 run "private_bootstrap" {
   command = plan
   variables {

@@ -8,16 +8,17 @@ data "cloudflare_zone" "meyleh" {
 locals {
   account_id = data.cloudflare_zone.meyleh.account.id
 
-  # Stage the connector before publishing anything. Enable one app at a time.
+  # Only exact hostnames in published_apps are routed to these Services.
   origins = {
-    "id.meyleh.me" = "http://pocket-id.auth.svc.cluster.local:1411"
+    "cirprin-os.meyleh.me" = "http://morgaraks-dungeon.default.svc.cluster.local:3000"
+    "id.meyleh.me"         = "http://pocket-id.auth.svc.cluster.local:1411"
   }
   routes = { for name in var.published_apps : name => local.origins[name] }
 }
 
 variable "published_apps" {
   type        = set(string)
-  default     = []
+  default     = ["cirprin-os.meyleh.me"]
   description = "Exact public hostnames on Armada. All other traffic receives a 404."
 }
 

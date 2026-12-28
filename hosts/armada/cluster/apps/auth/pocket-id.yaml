@@ -23,10 +23,24 @@ spec:
       labels:
         app.kubernetes.io/name: pocket-id
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+      volumes:
+        - name: cache
+          emptyDir: {}
       containers:
         - name: pocket-id
-          image: ghcr.io/pocket-id/pocket-id:latest
+          image: ghcr.io/pocket-id/pocket-id:v3
           imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           ports:
             - name: http
               containerPort: 1411
@@ -42,6 +56,8 @@ spec:
           volumeMounts:
             - name: pocket-id-data
               mountPath: /app/data
+            - name: cache
+              mountPath: /app/cache
           resources:
             limits:
               memory: 128Mi
@@ -49,17 +65,22 @@ spec:
             requests:
               memory: 64Mi
               cpu: 10m
+          # On the first v3 boot, allow time to download and run the upgrader.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 60
           livenessProbe:
             httpGet:
               path: /health
               port: http
-            initialDelaySeconds: 60
             periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /health
               port: http
-            initialDelaySeconds: 60
             periodSeconds: 10
   volumeClaimTemplates:
     - metadata:

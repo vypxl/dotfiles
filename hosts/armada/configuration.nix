@@ -62,11 +62,18 @@
     };
   };
 
+  # CoreDNS must resolve the Headscale issuer even while Tailscale is offline.
+  # The ts.lab.vypxl.io zone has its own forwarder in coredns-custom.yaml.
+  environment.etc."k3s-resolv.conf".text = "nameserver 169.254.169.254\n";
+  services.k3s.extraFlags = [ "--resolv-conf=/etc/k3s-resolv.conf" ];
+
   services.tailscale = {
     enable = true;
     openFirewall = true;
     authKeyFile = config.sops.secrets.ts-preauth-key-armada.path;
+    extraSetFlags = [ "--accept-dns=false" ];
     extraUpFlags = [
+      "--accept-dns=false"
       "--login-server=https://headscale.lab.vypxl.io"
     ];
   };

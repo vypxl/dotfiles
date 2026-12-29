@@ -63,6 +63,17 @@ run "tailnet_dns" {
     )
     error_message = "Only the two server names should have DNS-only records in Tailscale's 100.64.0.0/10 range."
   }
+
+  assert {
+    condition = (
+      toset(keys(cloudflare_dns_record.armada_private)) == toset(["auth", "docs", "home", "keel", "mc"]) &&
+      alltrue([for host, record in cloudflare_dns_record.armada_private :
+        record.name == "${host}.meyleh.me" && record.type == "CNAME" && !record.proxied &&
+        record.content == "armada.meyleh.me"
+      ])
+    )
+    error_message = "Private Armada aliases must point directly to the Tailscale host without proxying."
+  }
 }
 
 run "private_bootstrap" {

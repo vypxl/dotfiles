@@ -3,7 +3,7 @@
 # Kubernetes annotations (gethomepage.dev/*) on Ingress, Traefik IngressRoute,
 # or Gateway API HTTPRoute resources. If an app does not have a real route,
 # add it explicitly to the services.yaml setting in this file instead.
-# Visit https://home.lab.vypxl.io (gated behind Tinyauth passkey login)
+# Visit https://home.meyleh.me (gated behind Tinyauth passkey login)
 
 # ─── RBAC ─────────────────────────────────────────────────────────────────────
 apiVersion: v1
@@ -113,7 +113,7 @@ data:
     - Games:
         - Minecraft:
             icon: minecraft
-            href: "minecraft://minecraft.${DOMAIN}"
+            href: "minecraft://mc.meyleh.me"
             description: Minecraft server
   bookmarks.yaml: ""
   docker.yaml: ""
@@ -163,7 +163,7 @@ spec:
                 fieldRef:
                   fieldPath: status.podIP
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: "$(MY_POD_IP):3000,${DOMAIN}"
+              value: "$(MY_POD_IP):3000,home.meyleh.me"
           ports:
             - name: http
               containerPort: 3000
@@ -247,12 +247,11 @@ metadata:
   name: homepage
   namespace: default
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-    traefik.ingress.kubernetes.io/router.middlewares: auth-tinyauth@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: auth-tailnet@kubernetescrd,auth-tinyauth@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
-    - host: "${DOMAIN}"
+    - host: "home.meyleh.me"
       http:
         paths:
           - path: /
@@ -263,6 +262,6 @@ spec:
                 port:
                   number: 3000
   tls:
-    - secretName: homepage-tls
+    - secretName: tailnet-tls
       hosts:
-        - "${DOMAIN}"
+        - "home.meyleh.me"

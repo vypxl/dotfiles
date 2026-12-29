@@ -9,3 +9,7 @@ spec:
     service:
       spec:
         externalTrafficPolicy: Local
+        # Route the Tailscale address through kube-proxy directly. Otherwise
+        # ServiceLB masquerades the client as a pod even with Local policy.
+        externalIPs:
+          - 100.84.148.86

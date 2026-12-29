@@ -1,5 +1,19 @@
 # armada — Installation Guide
 
+## Private applications
+
+Connect to Tailscale and open [Homepage](https://home.meyleh.me).
+Homepage and [Keel](https://keel.meyleh.me) use [Tinyauth](https://auth.meyleh.me).
+[Papra](https://docs.meyleh.me) uses Pocket ID directly. Email intake is disabled.
+Register `https://docs.meyleh.me/api/auth/oauth2/callback/pocketid` for Papra.
+
+Terraform in `terraform/cloudflare` creates the DNS aliases and the cert-manager
+DNS-01 token Secret. Flux manages the certificates and the Traefik allowlist.
+If Armada's Tailscale IP changes, update both `dns.tf` and
+`cluster/infra/traefik.yaml`. Check the client IP after k3s upgrades because
+`Service.spec.externalIPs` is deprecated. The public IP must reject all four
+hosts even with a forged X-Forwarded-For header.
+
 ## TinyAuth & Pocket ID
 
 - On a fresh installation, open `https://id.meyleh.me/setup` and create the admin account.
@@ -9,7 +23,7 @@ In the Pocket ID admin UI:
 1. Go to **OIDC Clients** → **Create**
 2. Set:
    - **Name:** `Tinyauth`
-   - **Callback URL:** `https://auth.lab.vypxl.io/api/oauth/callback/pocketid`
+   - **Callback URL:** `https://auth.meyleh.me/api/oauth/callback/pocketid`
 3. Save, then generate a **Client Secret**
 4. Copy the **Client ID** and **Client Secret** (the secret is shown only once)
 5. Save into `sops hosts/armada/cluster/apps/auth/secrets.yaml`

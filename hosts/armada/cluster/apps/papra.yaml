@@ -1,7 +1,7 @@
 # ─── Papra ───────────────────────────────────────────────────────────────────
 # Document management app.
 #
-# Public UI: https://docs.${DOMAIN}
+# Tailnet UI: https://docs.meyleh.me
 #
 # Papra keeps its SQLite database in /app/app-data and stores documents in S3.
 # Secrets are in secrets.yaml (SOPS-encrypted), secretRef name: papra.
@@ -35,7 +35,7 @@ spec:
           imagePullPolicy: Always
           env:
             - name: APP_BASE_URL
-              value: "https://docs.${DOMAIN}"
+              value: "https://docs.meyleh.me"
             - name: DOCUMENT_STORAGE_DRIVER
               value: s3
             - name: DOCUMENT_STORAGE_ENCRYPTION_IS_ENABLED
@@ -53,15 +53,7 @@ spec:
             - name: AUTH_PROVIDERS_EMAIL_IS_ENABLED
               value: "false"
             - name: INTAKE_EMAILS_IS_ENABLED
-              value: "true"
-            - name: INTAKE_EMAILS_DRIVER
-              value: "catch-all"
-            - name: INTAKE_EMAILS_CATCH_ALL_DOMAIN
-              value: "docs.${DOMAIN}"
-            - name: INTAKE_EMAILS_USERNAME_DRIVER
-              value: "pattern"
-            - name: INTAKE_EMAILS_USERNAME_DRIVER_PATTERN
-              value: "{{user.name}}"
+              value: "false"
           envFrom:
             - secretRef:
                 name: papra
@@ -127,17 +119,17 @@ metadata:
   name: papra
   namespace: default
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: auth-tailnet@kubernetescrd
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: "Documents"
     gethomepage.dev/name: "Papra"
     gethomepage.dev/icon: "mdi-file-document-outline"
-    gethomepage.dev/href: "https://docs.${DOMAIN}"
+    gethomepage.dev/href: "https://docs.meyleh.me"
     gethomepage.dev/description: "Document Management"
 spec:
   ingressClassName: traefik
   rules:
-    - host: "docs.${DOMAIN}"
+    - host: "docs.meyleh.me"
       http:
         paths:
           - path: /
@@ -148,6 +140,6 @@ spec:
                 port:
                   number: 1221
   tls:
-    - secretName: papra-tls
+    - secretName: tailnet-tls
       hosts:
-        - "docs.${DOMAIN}"
+        - "docs.meyleh.me"

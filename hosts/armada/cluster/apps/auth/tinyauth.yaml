@@ -32,7 +32,7 @@ spec:
               protocol: TCP
           env:
             - name: TINYAUTH_APPURL
-              value: "https://auth.${DOMAIN}"
+              value: "https://auth.meyleh.me"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL
               value: "https://id.meyleh.me/authorize"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL
@@ -40,14 +40,14 @@ spec:
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL
               value: "https://id.meyleh.me/api/oidc/userinfo"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_REDIRECTURL
-              value: "https://auth.${DOMAIN}/api/oauth/callback/pocketid"
+              value: "https://auth.meyleh.me/api/oauth/callback/pocketid"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_SCOPES
               value: "openid email profile groups"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_NAME
               value: "Pocket ID"
             # service-grain access controls
             # Usage: TINYAUTH_APPS_<app_name>_OAUTH_GROUPS: groups
-            # app_name is <app>.${DOMAIN}
+            # app_name is <app>.meyleh.me
             - name: TINYAUTH_APPS_LDAP_OAUTH_GROUPS
               value: "admin"
           envFrom:
@@ -96,17 +96,17 @@ metadata:
   name: tinyauth
   namespace: auth
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: auth-tailnet@kubernetescrd
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: "Auth"
     gethomepage.dev/name: "Tinyauth"
     gethomepage.dev/icon: "tinyauth"
-    gethomepage.dev/href: "https://auth.${DOMAIN}"
+    gethomepage.dev/href: "https://auth.meyleh.me"
     gethomepage.dev/description: "Forward auth proxy"
 spec:
   ingressClassName: traefik
   rules:
-    - host: "auth.${DOMAIN}"
+    - host: "auth.meyleh.me"
       http:
         paths:
           - path: /
@@ -117,6 +117,6 @@ spec:
                 port:
                   number: 3000
   tls:
-    - secretName: tinyauth-tls
+    - secretName: tailnet-tls
       hosts:
-        - "auth.${DOMAIN}"
+        - "auth.meyleh.me"

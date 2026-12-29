@@ -53,22 +53,21 @@ spec:
       enabled: true
       ingressClassName: traefik
       annotations:
-        cert-manager.io/cluster-issuer: letsencrypt
-        traefik.ingress.kubernetes.io/router.middlewares: auth-tinyauth@kubernetescrd
+        traefik.ingress.kubernetes.io/router.middlewares: auth-tailnet@kubernetescrd,auth-tinyauth@kubernetescrd
         gethomepage.dev/enabled: "true"
         gethomepage.dev/group: "Infra"
         gethomepage.dev/name: "Keel"
         gethomepage.dev/icon: "keel"
-        gethomepage.dev/href: "https://keel.${DOMAIN}"
+        gethomepage.dev/href: "https://keel.meyleh.me"
         gethomepage.dev/description: "Image update automation"
       hosts:
-        - host: "keel.${DOMAIN}"
+        - host: "keel.meyleh.me"
           paths:
             - /
       tls:
-        - secretName: keel-tls
+        - secretName: tailnet-tls
           hosts:
-            - "keel.${DOMAIN}"
+            - "keel.meyleh.me"
 
     resources:
       limits:

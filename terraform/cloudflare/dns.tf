@@ -46,3 +46,14 @@ resource "cloudflare_dns_record" "tailnet" {
   ttl     = 1
 }
 
+resource "cloudflare_dns_record" "armada_private" {
+  for_each = toset(["auth", "docs", "home", "keel", "mc"])
+
+  zone_id = data.cloudflare_zone.meyleh.id
+  name    = "${each.key}.meyleh.me"
+  type    = "CNAME"
+  content = cloudflare_dns_record.tailnet["armada"].name
+  proxied = false
+  ttl     = 1
+}
+

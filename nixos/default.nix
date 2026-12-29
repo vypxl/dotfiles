@@ -64,6 +64,16 @@ in
       my.networking.dns.enable = lib.mkDefault true;
       my.performance.enable = lib.mkDefault true;
 
+      # Personal devices use their existing DNS for the meyleh.me records.
+      services.tailscale = {
+        enable = lib.mkDefault true;
+        extraSetFlags = [
+          "--accept-dns=false"
+          "--accept-routes=false"
+          "--shields-up"
+        ];
+      };
+
       security.tpm2.enable = true;
       users.users.thomas.extraGroups = [ "tss" ];
     })

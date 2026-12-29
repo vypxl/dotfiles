@@ -17,13 +17,8 @@ run "private_by_default" {
   }
 
   assert {
-    condition = (
-      length(oci_core_network_security_group_security_rule.armada_emergency_ssh) == 0 &&
-      oci_core_network_security_group_security_rule.minecraft.protocol == "6" &&
-      oci_core_network_security_group_security_rule.minecraft.tcp_options[0].destination_port_range[0].min == 25565 &&
-      oci_core_network_security_group_security_rule.minecraft.tcp_options[0].destination_port_range[0].max == 25565
-    )
-    error_message = "SSH must default to closed and Minecraft must stay on TCP 25565."
+    condition     = length(oci_core_network_security_group_security_rule.armada_emergency_ssh) == 0
+    error_message = "Armada recovery SSH must default to closed."
   }
 }
 

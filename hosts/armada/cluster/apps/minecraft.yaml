@@ -2,7 +2,7 @@
 # Java Edition server using itzg/docker-minecraft-server through the itzg
 # Kubernetes Helm chart.
 #
-# Tailnet: mc.meyleh.me (existing public Minecraft access is separate)
+# Tailscale only: mc.meyleh.me
 # Modpack:       Homestead - A Cozy Survival Experience
 #
 # Required secret:

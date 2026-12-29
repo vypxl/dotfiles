@@ -46,7 +46,7 @@ using the Armada kubeconfig. Run `terraform test` for the mock plans.
   `hosts/armada/cluster/infra/traefik.yaml`.
 - DNS-only aliases `auth`, `home`, `docs`, `keel`, and `mc` point at Armada.
   Flux configures the four private HTTPS routes and DNS-01 certificates.
-  Minecraft's public game port is independent of its private alias.
+  Minecraft requires Tailscale access to TCP 25565.
 - Proton Mail DNS stays outside Terraform.
 - The tunnel serves `cirprin-os.meyleh.me` from the Dungeon Service on
   port 3000 and `id.meyleh.me` from Pocket ID on port 1411. Other

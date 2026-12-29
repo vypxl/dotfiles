@@ -11,8 +11,8 @@ Use `ssh thomas@armada.meyleh.me` over Tailscale. From the repo root,
 CLI and the Cloudflare stack. K3s presents a certificate for `armada`.
 
 The shared subnet keeps its ICMP rules and stateful egress. Each VM has
-its own OCI network security group. The only permanent public TCP/UDP
-exception on Armada is Minecraft Java (TCP 25565). Keep application ports
+its own OCI network security group. Armada has no public TCP or UDP ports
+by default. Use `mc.meyleh.me:25565` over Tailscale. Keep application ports
 out of the subnet security list because it grants access to both VMs.
 
 ## Emergency SSH if Tailscale is down

@@ -6,20 +6,6 @@ resource "oci_core_network_security_group" "armada" {
   display_name   = "armada"
 }
 
-resource "oci_core_network_security_group_security_rule" "minecraft" {
-  network_security_group_id = oci_core_network_security_group.armada.id
-  description               = "Minecraft Java"
-  direction                 = "INGRESS"
-  protocol                  = "6"
-  source                    = "0.0.0.0/0"
-  tcp_options {
-    destination_port_range {
-      min = 25565
-      max = 25565
-    }
-  }
-}
-
 variable "armada_emergency_ssh_ipv4" {
   description = "Temporary public IPv4 address of the SSH client. Omit to close SSH."
   type        = string

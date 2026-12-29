@@ -60,6 +60,7 @@ let
     pandoc
     ffmpeg
     keymapp
+    libinput.bin
     poppler-utils
     qmk
   ];

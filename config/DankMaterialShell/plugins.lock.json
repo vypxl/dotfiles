@@ -5,6 +5,11 @@
       "repo": "https://github.com/pseudofractal/AsusControl",
       "commit": "183cf86b02015cf0467393e8fdb903d81a895166"
     },
+    "bongoCat": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "bongoCat",
+      "commit": "e43131f2137bc29334352be997f7dba7204ff69b"
+    },
     "calculator": {
       "repo": "https://github.com/rochacbruno/DankCalculator",
       "commit": "de6dbd59b7630e897a50e107f704c1cd4a131128"

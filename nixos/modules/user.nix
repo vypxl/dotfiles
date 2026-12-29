@@ -15,6 +15,7 @@ in
         "networkmanager"
         "wheel"
         "dialout"
+        "input"
       ];
     };
   };

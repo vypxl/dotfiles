@@ -40,5 +40,14 @@
   },
   "audioSharing": {
     "enabled": true
+  },
+  "bongoCat": {
+    "enabled": true,
+    "catSizePercent": 100,
+    "mouseEnabled": false,
+    "catSkin": "classic",
+    "catColorMode": "primary",
+    "pawHoldTime": 44,
+    "showMetrics": false
   }
 }

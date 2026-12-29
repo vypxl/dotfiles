@@ -200,6 +200,10 @@
           "launcherLogoMode": "os"
         },
         {
+          "id": "bongoCat",
+          "enabled": true
+        },
+        {
           "id": "workspaceSwitcher",
           "enabled": true,
           "showWorkspaceApps": true,
@@ -514,6 +518,7 @@
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,

@@ -1,13 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - namespaces.yaml
   - actually-bot.yaml
   - auth/
   - minecraft.yaml
   - morgaraks-dungeon.yaml
   - papra.yaml
-  - postgres.yaml
   - tailnet.yaml
   - homepage.yaml
   - secrets.yaml

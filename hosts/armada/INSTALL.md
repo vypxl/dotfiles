@@ -49,21 +49,8 @@ Preserve those links when moving to `https://id.meyleh.me`, update the
 Pocket ID callback to the one BookOrbit generates for `books.meyleh.me`,
 and verify that both linked identities open the expected libraries.
 
-## Headlamp & Pocket ID (legacy)
+## Kubernetes OIDC
 
-Headlamp has no active ingress. Check Kubernetes OIDC use before retiring
-the shared client. If restoring Headlamp, substitute its new callback below.
-
-In the Pocket ID admin UI:
-
-1. Create a `admin` group and add users allowed to administer the cluster.
-2. Go to **OIDC Clients** and create or edit the `Kubernetes / Headlamp` client.
-3. Use:
-   - **Name:** `Kubernetes / Headlamp`
-   - **Callback URL:** `https://headlamp.lab.vypxl.io/oidc-callback`
-   - **PKCE:** enabled
-   - **Allowed User Groups:** `admin`
-   - **Client ID:** `kubernetes`
-4. Save, then generate a **Client Secret**.
-5. Save the **Client Secret** as `OIDC_CLIENT_SECRET` in `sops hosts/armada/cluster/apps/secrets.yaml`.
-6. Make sure every user in the `admin` group has their **email marked as verified** in Pocket ID.
+K3s uses the Pocket ID issuer and `kubernetes` audience from
+`configuration.nix`. Leave that client in Pocket ID. Headlamp is retired
+and its client secret is no longer deployed.

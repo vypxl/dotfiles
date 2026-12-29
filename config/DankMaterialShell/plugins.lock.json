@@ -12,24 +12,24 @@
     },
     "calculator": {
       "repo": "https://github.com/rochacbruno/DankCalculator",
-      "commit": "de6dbd59b7630e897a50e107f704c1cd4a131128"
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
     },
     "emojiLauncher": {
       "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
-      "commit": "2951ec7f823c983c11b6b231403581a386a7c9f6"
+      "commit": "cd7bbba76c0d9b8da65337de5125659846e1ce5c"
     },
     "niriWindows": {
       "repo": "https://github.com/rochacbruno/DankNiriWindows",
-      "commit": "b845277ad505556caff828241ec6a80a75f0e034"
+      "commit": "92855e83c70ba8f5134b3c56fae5b97d0ae7587f"
     },
     "wallpaperDiscovery": {
       "repo": "https://github.com/lucyfire/dms-plugins",
       "path": "wallpaperDiscovery",
-      "commit": "c463cf2364567bf77ded1e52dbf09c5cf0b9d28e"
+      "commit": "bd6303a215db88360294e792533b3cba99a29270"
     },
     "webSearch": {
       "repo": "https://github.com/devnullvoid/dms-web-search",
-      "commit": "81ccd9fd8249b3c9ef40dde42549f807e36ae3e3"
+      "commit": "b4af103bb915c90eeb28a50de27389e461355a23"
     }
   }
 }

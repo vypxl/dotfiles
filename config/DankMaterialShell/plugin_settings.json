@@ -49,5 +49,8 @@
     "catColorMode": "primary",
     "pawHoldTime": 44,
     "showMetrics": false
+  },
+  "dankscale": {
+    "enabled": false
   }
 }

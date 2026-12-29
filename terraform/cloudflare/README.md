@@ -40,6 +40,11 @@ using the Armada kubeconfig. Run `terraform test` for the mock plans.
   existing A record and ignores address changes. If it goes missing, restore
   it through DDNS and import it again before applying.
 - `vpn.meyleh.me` points to `lab.meyleh.me`. Both are DNS-only.
+- `armada.meyleh.me` and `scoria.meyleh.me` are public DNS-only A records
+  pointing to the servers' Tailscale IPv4 addresses. Check the pins in
+  `dns.tf` if either node is replaced. These names are for connecting to
+  the hosts, e.g. `ssh thomas@armada.meyleh.me`. HTTPS applications need
+  their own proxy routes and certificates.
 - Proton Mail DNS stays outside Terraform.
 - The tunnel serves `cirprin-os.meyleh.me` from the Dungeon Service on
   port 3000 and `id.meyleh.me` from Pocket ID on port 1411. Other

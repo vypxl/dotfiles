@@ -30,3 +30,19 @@ resource "cloudflare_dns_record" "vpn" {
   ttl     = 1
 }
 
+# Keep these pinned to the enrolled machines. Verify the addresses again
+# after replacing a node. Armada's ingress currently only serves IPv4.
+resource "cloudflare_dns_record" "tailnet" {
+  for_each = {
+    armada = "100.84.148.86"
+    scoria = "100.87.117.101"
+  }
+
+  zone_id = data.cloudflare_zone.meyleh.id
+  name    = "${each.key}.meyleh.me"
+  type    = "A"
+  content = each.value
+  proxied = false
+  ttl     = 1
+}
+

@@ -49,6 +49,21 @@ run "current_publication" {
   }
 }
 
+run "tailnet_dns" {
+  command = plan
+
+  assert {
+    condition = (
+      toset(keys(cloudflare_dns_record.tailnet)) == toset(["armada", "scoria"]) &&
+      alltrue([for host, record in cloudflare_dns_record.tailnet :
+        record.name == "${host}.meyleh.me" && record.type == "A" && !record.proxied &&
+        cidrhost("${record.content}/10", 0) == "100.64.0.0"
+      ])
+    )
+    error_message = "Only the two server names should have DNS-only records in Tailscale's 100.64.0.0/10 range."
+  }
+}
+
 run "private_bootstrap" {
   command = plan
   variables {

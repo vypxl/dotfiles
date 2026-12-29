@@ -101,35 +101,6 @@
     ];
   };
 
-  my.localDockerImages.images.hermes = {
-    image = "localhost/hermes-agent:latest";
-    dockerfileText = ''
-      ARG BASE_IMAGE=docker.io/nousresearch/hermes-agent:latest
-      FROM ''${BASE_IMAGE}
-
-      # s6-overlay images must finish as root: /init chowns /opt/data and
-      # supervised services drop to the hermes user via s6-setuidgid.
-      # Do not end with USER hermes — that breaks K8s pods with
-      # allowPrivilegeEscalation: false (see upstream Dockerfile comments).
-      USER root
-      RUN apt-get update \
-        && apt-get install -y --no-install-recommends vim \
-        && rm -rf /var/lib/apt/lists/*
-      RUN chsh -s /bin/bash hermes
-
-      WORKDIR /opt/hermes
-      RUN uv pip install --no-cache-dir -e '.[hindsight]' \
-        && chown -R hermes:hermes /opt/hermes/.venv
-    '';
-    baseImage = "docker.io/nousresearch/hermes-agent";
-    baseImageTagPattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?$";
-    schedule = "daily";
-    importToK3s = true;
-    restartKube = [
-      { resource = "statefulset/hermes"; }
-    ];
-  };
-
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
   system.stateVersion = "25.11";
 }

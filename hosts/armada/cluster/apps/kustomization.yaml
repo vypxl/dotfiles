@@ -8,5 +8,6 @@ resources:
   - morgaraks-dungeon.yaml
   - papra.yaml
   - postgres.yaml
+  - tailnet.yaml
   - homepage.yaml
   - secrets.yaml

@@ -7,4 +7,5 @@ resources:
   - keel.yaml
   - postgres-operator.yaml
   - rbac.yaml
+  - traefik.yaml
   - secrets.yaml

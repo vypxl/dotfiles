@@ -4,6 +4,7 @@ mock_provider "kubernetes" {}
 
 variables {
   cloudflare_api_token  = "test-only"
+  armada_dns_token      = "test-dns-only"
   cloudflare_account_id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 }
 

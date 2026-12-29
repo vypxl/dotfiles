@@ -32,7 +32,8 @@ resource "oci_core_network_security_group_security_rule" "armada_emergency_ssh" 
   }
 }
 
-# Preserve the x86 VM's existing IPv4 access independently of Armada.
+# The x86 VM is independent of Armada. Keep its retired Scoria relay closed
+# (TCP 80/443, TCP and UDP 2333, UDP 51820).
 resource "oci_core_network_security_group" "x86" {
   compartment_id = var.compartment_ocid
   vcn_id         = oci_core_vcn.main.id
@@ -40,7 +41,7 @@ resource "oci_core_network_security_group" "x86" {
 }
 
 resource "oci_core_network_security_group_security_rule" "x86_tcp" {
-  for_each                  = toset(["22", "80", "443", "2333", "6443", "25565"])
+  for_each                  = toset(["22", "6443", "25565"])
   network_security_group_id = oci_core_network_security_group.x86.id
   direction                 = "INGRESS"
   protocol                  = "6"
@@ -54,7 +55,7 @@ resource "oci_core_network_security_group_security_rule" "x86_tcp" {
 }
 
 resource "oci_core_network_security_group_security_rule" "x86_udp" {
-  for_each                  = toset(["2333", "25565", "51820"])
+  for_each                  = toset(["25565"])
   network_security_group_id = oci_core_network_security_group.x86.id
   direction                 = "INGRESS"
   protocol                  = "17"

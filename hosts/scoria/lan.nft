@@ -1,4 +1,22 @@
-# Replace only this table, leaving Docker and tailscaled's own rules intact.
+# Replace only our tables, leaving Docker and tailscaled's own rules intact.
+# Filter before Docker DNAT, including forwarded ports and host-network apps.
+destroy table inet scoria_edge
+table inet scoria_edge {
+    chain inbound {
+        type filter hook prerouting priority dstnat - 20; policy accept;
+        iifname != "enp2s0" return
+        ct state established,related accept
+        meta l4proto ipv6-icmp accept
+        udp sport 67 udp dport 68 ip saddr 192.168.0.1 accept
+        ip6 saddr { fe80::/10, fd1d:baf7:da71:3fd7::/64, fd00:29f3:de09:1::/64 } accept
+
+        # Keep router-SNATed connections out of the trusted client range.
+        ip saddr 192.168.0.1 counter drop
+        ip saddr { 192.168.0.0/24, 192.168.2.0/24 } accept
+        counter drop
+    }
+}
+
 destroy table ip scoria_lan
 table ip scoria_lan {
     define trusted = { 192.168.0.0/24, 192.168.2.0/24 }

@@ -11,10 +11,10 @@ The main LAN (`192.168.0.0/24`) and UniFi WireGuard clients (`192.168.2.0/24`)
 can use TCP 443 on Scoria (`100.87.117.101`) and Armada (`100.84.148.86`).
 Scoria drops other traffic arriving from UniFi for this range. If an ISP
 or VPN needs the same address space, replace the /10 with the two /32s.
-This grants network access to **every**
-HTTPS virtual host there, including admin UIs. Keep app authentication on.
+This grants network access to **every** HTTPS virtual host there, including
+admin UIs. Keep app authentication on.
 Devices in either range share this access. Isolate untrusted devices on a
-separate VLAN. The rules leave access to Scoria's ordinary LAN IP unchanged.
+separate VLAN.
 
 Scoria accepts its own HTTPS traffic locally. For Armada, it forwards through
 `tailscale0` with source NAT. The [Tailscale policy](../../terraform/tailscale)
@@ -35,15 +35,41 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now scoria-lan.service
 sudo systemctl reload scoria-lan.service
 sudo nft list table ip scoria_lan
+sudo nft list table inet scoria_edge
 ```
 
 Test from a LAN device without Tailscale. Open `https://auth.meyleh.me`
 and check that the masquerade counter increments. A managed device with
 Tailscale active may go directly to Armada and skip this gateway.
 
-To retire the gateway, remove the UniFi route first. Remove the Scoria
-grant and adjust its tests in Terraform. Then disable the service and
-remove only its table with `sudo nft destroy table ip scoria_lan`.
+To retire LAN routing, remove the UniFi route first. Remove the Scoria
+grant and adjust its tests in Terraform. Leave the firewall service running
+to keep the inbound filter active.
+
+## Internet exposure
+
+The `scoria_edge` table filters traffic arriving on `enp2s0` before Docker
+rewrites destinations. It permits replies, essential control traffic and
+the configured local networks. The `scoria_lan` table then limits routed
+Tailscale IPs to the two HTTPS destinations above. Update `lan.nft` when
+changing the Ethernet interface, gateway or trusted prefixes.
+
+Services on the ordinary LAN address still include SSH, NFS/RPC, MQTT,
+Home Assistant, Matter, Syncthing, go2rtc, Coolify, AIOStreams, Transmission
+and NZBGet. Keep untrusted devices off the main LAN. Syncthing NAT traversal
+and Transmission port forwarding are disabled. Tailscale may use outbound
+connections or relays.
+
+- In UniFi, remove WAN forwards and DNAT to `192.168.0.100`, including any
+  rules with a different external port. Remove IPv6 inbound allow rules for
+  Scoria, leave return traffic enabled and disable UPnP.
+- If the upstream router is doing NAT, check its port forwards, exposed
+  host/DMZ and UPnP too. Keep UDP 51820 going to **UniFi** for WireGuard.
+  Verify the VPN from mobile data before removing an upstream DMZ setting.
+- Scoria and the Oracle x86 host have `wg-quick@wg0` disabled. Nginx on the
+  x86 host was a second relay and is disabled too. Keep both off. The VM
+  and its SSH access remain available. The retired relay rules are absent
+  from the [OCI firewall](../../terraform/firewall.tf).
 
 ## Coolify
 

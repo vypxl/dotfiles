@@ -20,6 +20,18 @@ run "private_by_default" {
     condition     = length(oci_core_network_security_group_security_rule.armada_emergency_ssh) == 0
     error_message = "Armada recovery SSH must default to closed."
   }
+
+  assert {
+    condition = (
+      alltrue([for rule in oci_core_network_security_group_security_rule.x86_tcp :
+        alltrue([for p in [80, 443, 2333] : p < rule.tcp_options[0].destination_port_range[0].min || p > rule.tcp_options[0].destination_port_range[0].max])
+      ]) &&
+      alltrue([for rule in oci_core_network_security_group_security_rule.x86_udp :
+        alltrue([for p in [2333, 51820] : p < rule.udp_options[0].destination_port_range[0].min || p > rule.udp_options[0].destination_port_range[0].max])
+      ])
+    )
+    error_message = "Keep the x86 Scoria relay ports closed."
+  }
 }
 
 run "one_recovery_client" {

@@ -74,6 +74,17 @@ run "tailnet_dns" {
     )
     error_message = "Private Armada aliases must point directly to the Tailscale host without proxying."
   }
+
+  assert {
+    condition = (
+      toset(keys(cloudflare_dns_record.scoria_private)) == toset(["aios", "books", "coolify", "ha", "jellyfin", "kopia", "media", "nzbget", "prowlarr", "radarr", "seafile", "sonarr", "speedtest", "syncthing", "transmission"]) &&
+      alltrue([for host, record in cloudflare_dns_record.scoria_private :
+        record.name == "${host}.meyleh.me" && record.type == "CNAME" && !record.proxied &&
+        record.content == "scoria.meyleh.me"
+      ])
+    )
+    error_message = "Only Scoria's private app names may point to its Tailscale host. Keep WireGuard retired."
+  }
 }
 
 run "private_bootstrap" {

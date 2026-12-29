@@ -47,6 +47,9 @@ using the Armada kubeconfig. Run `terraform test` for the mock plans.
 - DNS-only aliases `auth`, `home`, `docs`, `keel`, and `mc` point at Armada.
   Flux configures the four private HTTPS routes and DNS-01 certificates.
   Minecraft requires Tailscale access to TCP 25565.
+- Scoria's private DNS-only aliases point at `scoria.meyleh.me`. Coolify
+  manages the routes. See the [proxy configuration](../../hosts/scoria/README.md)
+  for DNS-01 and recovery. New hostnames need both a DNS entry and a route.
 - Proton Mail DNS stays outside Terraform.
 - The tunnel serves `cirprin-os.meyleh.me` from the Dungeon Service on
   port 3000 and `id.meyleh.me` from Pocket ID on port 1411. Other

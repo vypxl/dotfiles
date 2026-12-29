@@ -57,3 +57,17 @@ resource "cloudflare_dns_record" "armada_private" {
   ttl     = 1
 }
 
+resource "cloudflare_dns_record" "scoria_private" {
+  for_each = toset([
+    "aios", "books", "coolify", "ha", "jellyfin", "kopia", "media", "nzbget",
+    "prowlarr", "radarr", "seafile", "sonarr", "speedtest", "syncthing", "transmission",
+  ])
+
+  zone_id = data.cloudflare_zone.meyleh.id
+  name    = "${each.key}.meyleh.me"
+  type    = "CNAME"
+  content = cloudflare_dns_record.tailnet["scoria"].name
+  proxied = false
+  ttl     = 1
+}
+

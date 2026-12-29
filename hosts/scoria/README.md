@@ -44,3 +44,30 @@ Tailscale active may go directly to Armada and skip this gateway.
 To retire the gateway, remove the UniFi route first. Remove the Scoria
 grant and adjust its tests in Terraform. Then disable the service and
 remove only its table with `sudo nft destroy table ip scoria_lan`.
+
+## Coolify
+
+Use [Coolify](https://coolify.meyleh.me) and [Homepage](https://media.meyleh.me).
+Cloudflare aliases are in `terraform/cloudflare/dns.tf`. The other names are
+`aios`, `books`, `ha`, `jellyfin`, `kopia`, `nzbget`, `prowlarr`, `radarr`,
+`seafile`, `sonarr`, `speedtest`, `syncthing` and `transmission` under `meyleh.me`.
+Kopia was stopped at migration. Its certificate is requested when the route starts.
+
+Coolify stores the application domains, Compose definitions and environment
+settings on Scoria. Back up its database before editing. The
+[proxy Compose file](proxy/docker-compose.yml) mirrors the saved proxy
+configuration. Save changes through Coolify so a restart keeps them.
+
+- Traefik publishes HTTPS only on Scoria's Tailscale IPv4. Check that address
+  exists before starting the proxy, and update the binding if Scoria is replaced.
+- Coolify generates routes using the `letsencrypt` resolver. It uses DNS-01
+  with the dedicated `scoria_dns_token` from the ignored Terraform secrets file.
+  Install that value as root-owned `/etc/coolify/cloudflare-dns-token` with
+  mode 0600 and recreate the proxy after rotation. Terraform manages DNS only.
+- Keep `/data/coolify/proxy/acme-meyleh.json` private and persistent.
+  The home resolver intercepts DNS requests, so the proxy waits 30 seconds
+  for Cloudflare before Let's Encrypt checks the challenge.
+- Sonarr, Radarr and Prowlarr trust forwarded headers only from Traefik's
+  addresses on their two Docker networks. If a redeploy changes those addresses,
+  update the three `__SERVER__TRUSTEDNETWORKS` entries in Coolify and check
+  that login redirects stay on HTTPS.

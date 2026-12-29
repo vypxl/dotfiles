@@ -18,6 +18,7 @@
   my.boot.splash = false;
   my.k3s = {
     enable = true;
+    openFirewall = false;
     oidc = {
       enable = true;
       issuerUrl = "https://id.meyleh.me";
@@ -56,7 +57,21 @@
 
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 25565 ];
+      trustedInterfaces = [
+        "cni0"
+        "flannel.1"
+      ];
+      interfaces.tailscale0.allowedTCPPorts = [
+        22
+        443
+        6443
+        25565
+      ];
+      # OCI normally blocks all ingress. Keep the Terraform /32 SSH recovery path.
+      interfaces.eth0.allowedTCPPorts = [ 22 ];
+      # K3s can redirect packets before INPUT. Replace only our own table,
+      # atomically, without touching kube-proxy or Tailscale rules.
+      extraCommands = "${pkgs.nftables}/bin/nft -f ${./edge.nft}";
       rejectPackets = true;
     };
   };
@@ -65,9 +80,10 @@
   environment.etc."k3s-resolv.conf".text = "nameserver 169.254.169.254\n";
   services.k3s.extraFlags = [ "--resolv-conf=/etc/k3s-resolv.conf" ];
 
+  services.openssh.openFirewall = false;
   services.tailscale = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
     # Enroll once interactively. tailscaled persists the profile across boots.
     extraSetFlags = [
       "--accept-dns=false"

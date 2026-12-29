@@ -64,7 +64,8 @@ Ethernet interface, gateway, addresses or trusted prefixes.
 - Home Assistant, Matter and Syncthing use host networking. Traefik can
   reach Home Assistant (8123) and the Syncthing GUI (8384) internally.
   Direct LAN access to these ports, Coolify (8000/6001/6002), Matter
-  (5580), MQTT (1883/9001), go2rtc and NFS/RPC is blocked.
+  (5580), MQTT (1883/9001), go2rtc and NFS/RPC is blocked. The NFS server,
+  rpcbind service and rpcbind socket are also disabled on Scoria.
 - Home Assistant connects to Matter and MQTT over loopback. Mosquitto
   allows anonymous clients. Before reconnecting an external MQTT device,
   configure authentication and restrict access to that client.

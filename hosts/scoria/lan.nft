@@ -1,0 +1,27 @@
+# Replace only this table, leaving Docker and tailscaled's own rules intact.
+destroy table ip scoria_lan
+table ip scoria_lan {
+    define trusted = { 192.168.0.0/24, 192.168.2.0/24 }
+    define scoria = 100.87.117.101
+    define armada = 100.84.148.86
+
+    # Before Docker rewrites the destination of Scoria's published ports.
+    chain from_unifi {
+        type filter hook prerouting priority dstnat - 10; policy accept;
+        iifname "enp2s0" ip saddr $trusted ip daddr { $scoria, $armada } tcp dport 443 counter accept
+        iifname "enp2s0" ip daddr 100.64.0.0/10 counter drop
+    }
+
+    # Never send a missing Tailscale route back to the UniFi default gateway.
+    # Scoria's own HTTPS traffic has already been DNATed or is local input.
+    chain prevent_loop {
+        type filter hook forward priority filter - 10; policy accept;
+        iifname "enp2s0" ip daddr 100.64.0.0/10 oifname != "tailscale0" counter drop
+    }
+
+    # Keep the LAN private. Armada sees tag:scoria as the client.
+    chain to_armada {
+        type nat hook postrouting priority srcnat - 10; policy accept;
+        iifname "enp2s0" oifname "tailscale0" ip saddr $trusted ip daddr $armada tcp dport 443 counter masquerade
+    }
+}

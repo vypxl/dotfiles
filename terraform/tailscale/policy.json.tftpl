@@ -13,6 +13,11 @@
       "src": [${jsonencode(owner)}],
       "dst": ["tag:armada"],
       "ip": ["tcp:6443", "tcp:25565"]
+    },
+    {
+      "src": ["tag:scoria"],
+      "dst": ["tag:armada"],
+      "ip": ["tcp:443"]
     }
   ],
   "tests": [
@@ -26,7 +31,8 @@
     },
     {
       "src": "tag:scoria",
-      "deny": ["tag:armada:22", "tag:armada:443", "tag:armada:6443", "tag:armada:25565"]
+      "accept": ["tag:armada:443"],
+      "deny": ["tag:armada:22", "tag:armada:80", "tag:armada:6443", "tag:armada:25565"]
     },
     {
       "src": "tag:armada",

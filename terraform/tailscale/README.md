@@ -31,7 +31,10 @@ each server its matching tag. The owner can reach these TCP ports.
 | `tag:armada` | 22 (OpenSSH), 443 (HTTPS), 6443 (K3s), 25565 (Minecraft) |
 | `tag:scoria` | 22 (OpenSSH), 443 (HTTPS) |
 
-The tests in `policy.json.tftpl` check allowed ports and server isolation.
+Scoria can reach Armada on TCP 443. This includes traffic forwarded from the
+[home LAN and UniFi WireGuard](../../hosts/scoria/README.md). Armada sees
+Scoria's identity for those requests. Applications still handle user login.
+The tests in `policy.json.tftpl` check the allowed ports and direction.
 Other users need explicit grants. This stack does not enroll machines,
 change host firewalls, or route internet traffic. Verify private access
 before removing any existing public routes.

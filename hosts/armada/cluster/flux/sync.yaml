@@ -29,10 +29,6 @@ spec:
   prune: true # delete resources removed from git
   wait: true
   timeout: 5m
-  decryption:
-    provider: sops
-    secretRef:
-      name: sops-age
 
 ---
 # This tells Flux to apply everything in cluster/apps/

@@ -45,9 +45,17 @@ spec:
       type: ClusterIP
       externalPort: 9300
 
+    # Apply terraform/armada before pushing a password revision change.
+    podAnnotations:
+      keel.meyleh.me/password-revision: "1"
+    # The chart's basicauth block requires an inline password. Keep legacy
+    # auth mode and supply the password only through the external Secret.
+    extraEnv:
+      - name: BASIC_AUTH_USER
+        value: "admin"
     secret:
       create: false
-      name: keel
+      name: keel-admin
 
     ingress:
       enabled: true

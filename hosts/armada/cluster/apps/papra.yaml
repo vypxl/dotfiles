@@ -38,6 +38,12 @@ spec:
               value: "https://docs.meyleh.me"
             - name: DOCUMENT_STORAGE_DRIVER
               value: s3
+            - name: DOCUMENT_STORAGE_S3_BUCKET_NAME
+              value: "vylab-docs"
+            - name: DOCUMENT_STORAGE_S3_REGION
+              value: "eu-central-003"
+            - name: DOCUMENT_STORAGE_S3_ENDPOINT
+              value: "https://s3.eu-central-003.backblazeb2.com"
             - name: DOCUMENT_STORAGE_ENCRYPTION_IS_ENABLED
               value: "true"
             - name: AUTH_IP_ADDRESS_HEADERS

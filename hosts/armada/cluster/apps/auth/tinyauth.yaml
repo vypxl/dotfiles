@@ -33,6 +33,8 @@ spec:
           env:
             - name: TINYAUTH_APPURL
               value: "https://auth.meyleh.me"
+            - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID
+              value: "0d68c4da-083e-4f45-b9e3-9d9032ac2f65"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL
               value: "https://id.meyleh.me/authorize"
             - name: TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL

@@ -35,8 +35,13 @@ In the Pocket ID admin UI:
    - **Name:** `Tinyauth`
    - **Callback URL:** `https://auth.meyleh.me/api/oauth/callback/pocketid`
 3. Save, then generate a **Client Secret**
-4. Copy the **Client ID** and **Client Secret** (the secret is shown only once)
-5. Save into `sops hosts/armada/cluster/apps/auth/secrets.yaml`
+4. Set the client ID in `cluster/apps/auth/tinyauth.yaml`.
+5. Save only the client secret in the `tinyauth` entry of `cluster/apps/auth/secrets.yaml` with SOPS.
+
+## Keel
+
+Flux creates the `keel` namespace. Apply [Armada Terraform](../../terraform/armada)
+once it exists so Keel can start and the infra reconciliation can complete.
 
 ## Pocket ID hostname changes
 

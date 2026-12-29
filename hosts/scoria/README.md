@@ -1,15 +1,17 @@
 # HTTPS from home via Scoria
 
 Keep the same DNS-only Tailscale addresses at home and away. Reserve
-`192.168.0.100` for Scoria. Configure two IPv4 static routes on UniFi.
+`192.168.0.100` for Scoria. UniFi has one IPv4 static route.
 
 | Name | Destination | Next hop | Distance |
 | --- | --- | --- | --- |
-| Scoria | `100.87.117.101/32` | `192.168.0.100` | 1 |
-| Armada | `100.84.148.86/32` | `192.168.0.100` | 1 |
+| Tailscale | `100.64.0.0/10` | `192.168.0.100` | 1 |
 
 The main LAN (`192.168.0.0/24`) and UniFi WireGuard clients (`192.168.2.0/24`)
-can use TCP 443 on both addresses. This grants network access to **every**
+can use TCP 443 on Scoria (`100.87.117.101`) and Armada (`100.84.148.86`).
+Scoria drops other traffic arriving from UniFi for this range. If an ISP
+or VPN needs the same address space, replace the /10 with the two /32s.
+This grants network access to **every**
 HTTPS virtual host there, including admin UIs. Keep app authentication on.
 Devices in either range share this access. Isolate untrusted devices on a
 separate VLAN. The rules leave access to Scoria's ordinary LAN IP unchanged.
@@ -23,7 +25,7 @@ to Tailscale. Native Tailscale clients continue to use their own identity.
 
 On Scoria, from this directory, with Docker and Tailscale running, check
 that `sysctl net.ipv4.ip_forward` reports 1 and the LAN interface is
-`enp2s0`. Install the guard **before** adding the UniFi routes.
+`enp2s0`. Install the guard **before** adding the UniFi route.
 
 ```sh
 sudo nft -c -f lan.nft
@@ -39,6 +41,6 @@ Test from a LAN device without Tailscale. Open `https://auth.meyleh.me`
 and check that the masquerade counter increments. A managed device with
 Tailscale active may go directly to Armada and skip this gateway.
 
-To retire the gateway, remove both UniFi routes first. Remove the Scoria
+To retire the gateway, remove the UniFi route first. Remove the Scoria
 grant and adjust its tests in Terraform. Then disable the service and
 remove only its table with `sudo nft destroy table ip scoria_lan`.

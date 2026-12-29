@@ -126,27 +126,7 @@
         get-age-key = pkgs.writeShellScriptBin "get-age-key" ''
           set -euo pipefail
 
-          SSH_KEY="''$HOME/.ssh/id_ed25519"
-          SECRET_LABEL="SOPS Age Key"
-          ATTR_KEY="application"
-          ATTR_VAL="sops-age-key"
-
-          # Attempt lookup
-          AGE_KEY=$(secret-tool lookup "$ATTR_KEY" "$ATTR_VAL" 2>/dev/null || true)
-
-          if [ -z "$AGE_KEY" ]; then
-              echo "Age key not saved. Enter SSH key passphrase: " >&2
-              read -s SSH_TO_AGE_PASSPHRASE
-              export SSH_TO_AGE_PASSPHRASE
-              if ! AGE_KEY=$(ssh-to-age -private-key -i "$SSH_KEY"); then
-                  echo "Error: Failed to convert SSH key." >&2
-                  exit 1
-              fi
-
-              echo -n "$AGE_KEY" | secret-tool store --label="$SECRET_LABEL" "$ATTR_KEY" "$ATTR_VAL"
-          fi
-
-          echo "$AGE_KEY"
+          exec ${pkgs.libsecret}/bin/secret-tool lookup application sops-age-pq-thomas
         '';
       in
       {
@@ -155,7 +135,7 @@
             libsecret
             sops
             get-age-key
-            ssh-to-age
+            age
             kubectl
             kubernetes-helm
             fluxcd

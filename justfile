@@ -37,7 +37,7 @@ get-kubeconfig-armada:
   umask 077
   tmp=$(mktemp .kubectl.yaml.XXXXXXXX)
   trap 'rm -f -- "$tmp"' EXIT
-  ssh thomas@armada.meyleh.me cat /etc/rancher/k3s/k3s.yaml \
+  ssh thomas@armada.meyleh.me sudo -n cat /etc/rancher/k3s/k3s.yaml \
     | sed 's|server: https://127\.0\.0\.1:6443|server: https://armada.meyleh.me:6443\n    tls-server-name: armada|' > "$tmp"
   grep -Fq 'server: https://armada.meyleh.me:6443' "$tmp"
   kubectl --kubeconfig="$tmp" --request-timeout=10s get --raw=/readyz >/dev/null

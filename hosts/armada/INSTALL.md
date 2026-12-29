@@ -1,5 +1,44 @@
 # armada — Installation Guide
 
+## SOPS identities
+
+Run `nix develop` from the repository root. The dev shell reads Thomas's
+hybrid age identity from the desktop keyring under
+`application=sops-age-pq-thomas`. The public recipients are in
+`.sops.yaml`. Keep the personal identity in a private password manager
+entry. To copy it once on Wayland from a trusted desktop, run
+`get-age-key | tr -d '\n' | wl-copy --sensitive --paste-once`.
+
+To restore a desktop keyring, run the following in the dev shell. Paste
+the single private identity line at the hidden prompt.
+
+```sh
+secret-tool store --label='SOPS age PQ — Thomas (dots)' application sops-age-pq-thomas
+get-age-key | age-keygen -y
+sops decrypt hosts/armada/secrets.yaml >/dev/null
+sops decrypt hosts/armada/cluster/apps/auth/secrets.yaml >/dev/null
+sops decrypt hosts/armada/cluster/apps/secrets.yaml >/dev/null
+```
+
+Provision these files on Armada before activating NixOS. The directory
+`/var/lib/sops-nix` is root-owned with mode `0700`. Each identity is a
+root-owned `0600` file outside the Nix store.
+
+| File | Consumer | Decrypts |
+| --- | --- | --- |
+| `armada.agekey` | sops-nix | `hosts/armada/secrets.yaml` |
+| `flux.agekey` | Flux bootstrap → `flux-system/sops-age` | `hosts/armada/cluster/apps/**/secrets.yaml`, including the top-level file |
+
+On a replacement host, use `age-keygen -pq -o` to generate each missing
+identity separately. Update the corresponding public recipients, run
+`sops updatekeys --yes` and then `sops rotate -i` on each affected file
+with the personal identity available. Verify decryption before deploying.
+Never commit private identities or decrypted manifests.
+
+The K3s admin kubeconfig is root-only. On Armada use `sudo k3s kubectl`.
+On your laptop use `just get-kubeconfig-armada` in the dev shell to
+refresh the private local copy over Tailscale.
+
 ## Firewall and recovery
 
 Keep the OCI VNIC on `eth0`. The NixOS firewall loads [edge.nft](edge.nft)

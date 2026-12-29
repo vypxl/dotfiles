@@ -78,6 +78,10 @@ in
         type = types.path;
         description = "Path to a file containing a GitHub PAT (e.g. a sops-nix secret).";
       };
+      ageKeyFile = mkOption {
+        type = types.str;
+        description = "Absolute runtime path of the dedicated Flux age identity, outside the Nix store.";
+      };
     };
   };
 
@@ -87,7 +91,7 @@ in
       enable = true;
       role = "server";
       extraFlags = [
-        "--write-kubeconfig-mode=644" # let non-root users read kubeconfig
+        "--write-kubeconfig-mode=600"
         "--tls-san=${cfg.domain}" # allow remote kubectl via domain name
         "--tls-san=${config.networking.hostName}"
       ]
@@ -124,15 +128,8 @@ in
       k9s
     ];
 
-    # ── Shell convenience ───────────────────────────────────────
-    environment.variables.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
-    programs.fish.shellInit = ''
-      set -gx KUBECONFIG "/etc/rancher/k3s/k3s.yaml"
-    '';
-
     # ── Flux bootstrap service ──────────────────────────────────
-    # Runs once after k3s is ready. Idempotent — safe to re-run on
-    # every boot; bootstrap is a no-op if Flux is already installed.
+    # Sync the cluster identity on every boot, before the first reconciliation.
     systemd.services.flux-bootstrap = lib.mkIf cfg.flux.enable {
       description = "Bootstrap FluxCD into k3s";
       wantedBy = [ "multi-user.target" ];
@@ -142,15 +139,13 @@ in
         fluxcd
         kubectl
         git
-        ssh-to-age
       ];
       environment.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
 
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
-        RuntimeDirectory = "flux-bootstrap";
-        RuntimeDirectoryMode = "0700";
+        LoadCredential = "flux.agekey:${cfg.flux.ageKeyFile}";
         UMask = "0077";
 
         # Retry — k3s needs a few seconds before the API server accepts requests
@@ -169,6 +164,18 @@ in
           sleep 5
         done
 
+        if ! kubectl get namespace flux-system >/dev/null; then
+          kubectl create namespace flux-system
+        fi
+        kubectl -n flux-system create secret generic sops-age \
+          --from-file=age.agekey="$CREDENTIALS_DIRECTORY/flux.agekey" \
+          --dry-run=client -o json \
+          | kubectl apply --server-side --field-manager=flux-bootstrap --force-conflicts -f -
+
+        if kubectl -n flux-system get gitrepository.source.toolkit.fluxcd.io flux-system >/dev/null 2>&1; then
+          exit 0
+        fi
+
         echo "Bootstrapping Flux..."
         GITHUB_TOKEN=$(cat ${cfg.flux.tokenFile})
         export GITHUB_TOKEN
@@ -180,15 +187,6 @@ in
           --branch=${cfg.flux.branch} \
           --path=${cfg.flux.path} \
           --personal
-
-        # Derive the age key from the SSH host key (same as sops-nix does)
-        echo "Creating SOPS age secret..."
-        age_key=$(mktemp "$RUNTIME_DIRECTORY/age.XXXXXXXX")
-        trap 'rm -f -- "$age_key"' EXIT
-        ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key > "$age_key"
-        kubectl -n flux-system create secret generic sops-age \
-          --from-file=age.agekey="$age_key" \
-          --dry-run=client -o yaml | kubectl apply -f -
 
         echo "Flux bootstrap complete."
       '';

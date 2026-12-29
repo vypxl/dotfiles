@@ -27,13 +27,16 @@
     flux = {
       enable = true;
       tokenFile = config.sops.secrets.flux-github-token.path;
+      ageKeyFile = "/var/lib/sops-nix/flux.agekey";
       path = "hosts/armada/cluster/flux";
     };
   };
 
   sops = {
     defaultSopsFile = ./secrets.yaml;
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    age.keyFile = "/var/lib/sops-nix/armada.agekey";
+    age.sshKeyPaths = [ ];
+    gnupg.sshKeyPaths = [ ];
     secrets.flux-github-token = { };
 
     # nix CLI parses /etc/nix/nix.conf as the invoking user; !include fails silently

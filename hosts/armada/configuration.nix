@@ -34,7 +34,6 @@
     defaultSopsFile = ./secrets.yaml;
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets.flux-github-token = { };
-    secrets.ts-preauth-key-armada = { };
 
     # nix CLI parses /etc/nix/nix.conf as the invoking user; !include fails silently
     # if the file is root-only (0400). Wheel must be able to read this fragment.
@@ -62,19 +61,17 @@
     };
   };
 
-  # CoreDNS must resolve the Headscale issuer even while Tailscale is offline.
-  # The ts.lab.vypxl.io zone has its own forwarder in coredns-custom.yaml.
+  # Keep cluster DNS independent of Tailscale during boot and recovery.
   environment.etc."k3s-resolv.conf".text = "nameserver 169.254.169.254\n";
   services.k3s.extraFlags = [ "--resolv-conf=/etc/k3s-resolv.conf" ];
 
   services.tailscale = {
     enable = true;
     openFirewall = true;
-    authKeyFile = config.sops.secrets.ts-preauth-key-armada.path;
-    extraSetFlags = [ "--accept-dns=false" ];
-    extraUpFlags = [
+    # Enroll once interactively. tailscaled persists the profile across boots.
+    extraSetFlags = [
       "--accept-dns=false"
-      "--login-server=https://headscale.lab.vypxl.io"
+      "--accept-routes=false"
     ];
   };
 

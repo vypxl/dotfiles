@@ -1,7 +1,8 @@
 # Terraform (OCI)
 
 Manages the Oracle Cloud infrastructure for `armada` and `x86-server-0`.
-The [Cloudflare stack](cloudflare/README.md) uses a separate state key in the same bucket.
+The [Cloudflare](cloudflare/README.md) and [Tailscale](tailscale/README.md)
+stacks each use a separate state key in the same bucket.
 
 ## Setup on a new machine
 

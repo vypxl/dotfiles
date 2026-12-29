@@ -48,16 +48,33 @@ to keep the inbound filter active.
 
 ## Internet exposure
 
-The `scoria_edge` table filters traffic arriving on `enp2s0` before Docker
-rewrites destinations. It permits replies, essential control traffic and
-the configured local networks. The `scoria_lan` table then limits routed
-Tailscale IPs to the two HTTPS destinations above. Update `lan.nft` when
-changing the Ethernet interface, gateway or trusted prefixes.
+The `scoria_edge` table drops new inbound traffic by default before Docker
+rewrites destinations. Loopback, Docker bridges and native Tailscale use
+their own access controls. Replies and network control traffic are allowed.
+Keep Scoria's LAN address reserved. Update `lan.nft` before changing the
+Ethernet interface, gateway, addresses or trusted prefixes.
 
-Services on the ordinary LAN address still include SSH, NFS/RPC, MQTT,
-Home Assistant, Matter, Syncthing, go2rtc, Coolify, AIOStreams, Transmission
-and NZBGet. Keep untrusted devices off the main LAN. Syncthing NAT traversal
-and Transmission port forwarding are disabled. Tailscale may use outbound
+- On the LAN IP, main LAN and UniFi WireGuard clients can use SSH (TCP 22),
+  Syncthing (TCP/UDP 22000) and Tailscale transport (UDP 41641). Local IPv6
+  clients can use the same services. Discovery stays on the LAN (UDP 1900,
+  5353 and 21027). Thread devices can use mDNS.
+- The `scoria_lan` table limits routed Tailscale traffic to HTTPS on the
+  two destinations above. The native tailnet policy allows the owner
+  SSH and HTTPS on Scoria.
+- Home Assistant, Matter and Syncthing use host networking. Traefik can
+  reach Home Assistant (8123) and the Syncthing GUI (8384) internally.
+  Direct LAN access to these ports, Coolify (8000/6001/6002), Matter
+  (5580), MQTT (1883/9001), go2rtc and NFS/RPC is blocked.
+- Home Assistant connects to Matter and MQTT over loopback. Mosquitto
+  allows anonymous clients. Before reconnecting an external MQTT device,
+  configure authentication and restrict access to that client.
+- In Coolify, leave AIOStreams, NZBGet and Transmission without host port
+  mappings. Sonarr and Radarr use `nzbget:6789` and `transmission:9091`
+  on the shared Docker network. Inbound Transmission peer port 51413 is
+  unpublished. Transmission port forwarding and Syncthing NAT traversal
+  are disabled.
+
+Keep untrusted devices off the main LAN. Tailscale may use outbound
 connections or relays.
 
 - In UniFi, remove WAN forwards and DNAT to `192.168.0.100`, including any

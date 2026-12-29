@@ -2,17 +2,41 @@
 # Filter before Docker DNAT, including forwarded ports and host-network apps.
 destroy table inet scoria_edge
 table inet scoria_edge {
-    chain inbound {
-        type filter hook prerouting priority dstnat - 20; policy accept;
-        iifname != "enp2s0" return
-        ct state established,related accept
-        meta l4proto ipv6-icmp accept
-        udp sport 67 udp dport 68 ip saddr 192.168.0.1 accept
-        ip6 saddr { fe80::/10, fd1d:baf7:da71:3fd7::/64, fd00:29f3:de09:1::/64 } accept
+    define clients = { 192.168.0.0/24, 192.168.2.0/24 }
+    define local6 = { fe80::/10, fd1d:baf7:da71:3fd7::/64 }
 
-        # Keep router-SNATed connections out of the trusted client range.
+    chain clients {
+        tcp dport { 22, 22000 } accept
+        udp dport { 22000, 41641 } accept
+    }
+
+    chain discovery {
+        # Home Assistant, Matter and Syncthing local discovery.
+        udp dport { 1900, 5353, 21027 } accept
+    }
+
+    chain inbound {
+        type filter hook prerouting priority dstnat - 20; policy drop;
+        # Container backends and decrypted Tailscale traffic have their own policies.
+        iifname { "lo", "docker0", "tailscale0" } accept
+        iifname "br-*" accept
+        ct state established,related accept
+        iifname != "enp2s0" counter drop
+        meta l4proto ipv6-icmp accept
+        ip saddr 192.168.0.1 udp sport 67 udp dport 68 accept
+        ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
+        ip saddr 192.168.0.0/24 ip protocol igmp accept
+
+        # Keep router-SNATed traffic out. Only scoria_lan may admit routed HTTPS.
         ip saddr 192.168.0.1 counter drop
-        ip saddr { 192.168.0.0/24, 192.168.2.0/24 } accept
+        ip saddr $clients ip daddr 100.64.0.0/10 accept
+        ip saddr $clients ip daddr 192.168.0.100 jump clients
+        ip6 saddr $local6 ip6 daddr $local6 jump clients
+
+        ip saddr 192.168.0.0/24 ip daddr { 192.168.0.100, 192.168.0.255, 255.255.255.255, 224.0.0.0/4 } jump discovery
+        ip6 saddr $local6 ip6 daddr ff00::/8 jump discovery
+        ip6 saddr $local6 ip6 daddr $local6 jump discovery
+        ip6 saddr fd00:29f3:de09:1::/64 udp dport 5353 accept
         counter drop
     }
 }

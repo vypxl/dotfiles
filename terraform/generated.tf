@@ -156,61 +156,6 @@ resource "oci_core_default_security_list" "default" {
     stateless        = false
   }
   ingress_security_rules {
-    description = "Minecraft tcp"
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 25565
-      min = 25565
-    }
-  }
-  ingress_security_rules {
-    description = "Minecraft udp"
-    protocol    = "17"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    udp_options {
-      max = 25565
-      min = 25565
-    }
-  }
-  ingress_security_rules {
-    description = "mediaserver tunnel tcp"
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 2333
-      min = 2333
-    }
-  }
-  ingress_security_rules {
-    description = "mediaserver tunnel udp"
-    protocol    = "17"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    udp_options {
-      max = 2333
-      min = 2333
-    }
-  }
-  ingress_security_rules {
-    description = "wireguard"
-    protocol    = "17"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    udp_options {
-      max = 51820
-      min = 51820
-    }
-  }
-  ingress_security_rules {
     protocol    = "1"
     source      = "10.0.0.0/16"
     source_type = "CIDR_BLOCK"
@@ -235,46 +180,6 @@ resource "oci_core_default_security_list" "default" {
     source      = "::/0"
     source_type = "CIDR_BLOCK"
     stateless   = false
-  }
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 22
-      min = 22
-    }
-  }
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 443
-      min = 443
-    }
-  }
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 80
-      min = 80
-    }
-  }
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    tcp_options {
-      max = 6443
-      min = 6443
-    }
   }
 }
 
@@ -333,7 +238,7 @@ resource "oci_core_instance" "armada" {
     display_name           = "arm-server"
     freeform_tags          = {}
     hostname_label         = "armserver"
-    nsg_ids                = []
+    nsg_ids                = [oci_core_network_security_group.armada.id]
     private_ip             = "10.0.0.232"
     security_attributes    = {}
     skip_source_dest_check = true
@@ -429,7 +334,7 @@ resource "oci_core_instance" "x86_server" {
     display_name           = "x86-server-0"
     freeform_tags          = {}
     hostname_label         = "x86-server-0"
-    nsg_ids                = []
+    nsg_ids                = [oci_core_network_security_group.x86.id]
     private_ip             = "10.0.0.169"
     security_attributes    = {}
     skip_source_dest_check = false

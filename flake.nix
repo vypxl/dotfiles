@@ -24,12 +24,6 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     antigravity-nix.url = "github:jacopone/antigravity-nix";
 
-    sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-
-    disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs";
-
     dankMaterialShell = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -49,8 +43,6 @@
       nixpkgs-unstable,
       flake-utils,
       nix-index-database,
-      sops-nix,
-      disko,
       dankMaterialShell,
       llm-agents,
       antigravity-nix,
@@ -74,7 +66,6 @@
           hostname,
           username ? "thomas",
           system ? "x86_64-linux",
-          withHome ? true,
         }:
         nixpkgs.lib.nixosSystem {
           inherit system;
@@ -87,11 +78,7 @@
               ];
             }
             nix-index-database.nixosModules.nix-index
-            sops-nix.nixosModules.sops
-            disko.nixosModules.disko
             ./hosts/${hostname}/configuration.nix
-          ]
-          ++ nixpkgs.lib.optionals withHome [
             home-manager.nixosModules.default
             {
               home-manager.extraSpecialArgs = { inherit hostname dankMaterialShell; };
@@ -108,46 +95,19 @@
         stone = machine { hostname = "stone"; };
         slate = machine { hostname = "slate"; };
         zephyr = machine { hostname = "zephyr"; };
-        armada = machine {
-          hostname = "armada";
-          system = "aarch64-linux";
-          withHome = false;
-        };
       };
     }
-    // flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" ] (
+    // flake-utils.lib.eachSystem [ "x86_64-linux" ] (
       system:
       let
-        pkgs = import nixpkgs {
-          inherit system;
-          overlays = [ (overlayFor system) ];
-          config.allowUnfree = true;
-        };
-        get-age-key = pkgs.writeShellScriptBin "get-age-key" ''
-          set -euo pipefail
-
-          exec ${pkgs.libsecret}/bin/secret-tool lookup application sops-age-pq-thomas
-        '';
+        pkgs = nixpkgs.legacyPackages.${system};
       in
       {
         devShells.default = pkgs.mkShell {
-          packages = with pkgs; [
-            libsecret
-            sops
-            get-age-key
-            age
-            kubectl
-            kubernetes-helm
-            fluxcd
-            k9s
-            oci-cli
-            terraform
+          packages = [
+            pkgs.just
+            pkgs.nixfmt
           ];
-
-          shellHook = ''
-            export SOPS_AGE_KEY_CMD="get-age-key"
-            export KUBECONFIG="$PWD/.kubectl.yaml"
-          '';
         };
       }
     );

@@ -3,15 +3,3 @@ config/DankMaterialShell/plugins/*
 !config/DankMaterialShell/plugins/audioSharing/
 .codex
 .direnv/
-
-# Terraform
-terraform/.terraform/
-terraform/*.tfstate
-terraform/*.tfstate.backup
-terraform/*.tfvars
-terraform/generated/
-
-# Kubernetes
-.kubectl.yaml
-.kubectl.yaml.*
-/pocket-id-backup*.zip

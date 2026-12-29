@@ -15,9 +15,7 @@ in
     ./modules/fish.nix
     ./modules/gaming.nix
     ./modules/gdm.nix
-    ./modules/k3s.nix
     ./modules/locale.nix
-    ./modules/local-docker-image.nix
     ./modules/networking.nix
     ./modules/nix.nix
     ./modules/performance.nix
@@ -64,7 +62,7 @@ in
       my.networking.dns.enable = lib.mkDefault true;
       my.performance.enable = lib.mkDefault true;
 
-      # Personal devices use their existing DNS for the meyleh.me records.
+      # Personal devices keep their existing DNS and routes.
       services.tailscale = {
         enable = lib.mkDefault true;
         extraSetFlags = [
